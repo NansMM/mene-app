@@ -1,0 +1,110 @@
+/* Système de design de Mène, transposé de lib/ui/core/themes/.
+   Les valeurs sont RECOPIÉES du Dart, elles n'en sont pas dérivées : si les
+   tokens « Garrigue » changent, ce fichier ne le saura pas. */
+
+@font-face{font-family:Outfit;src:url(fonts/outfit-200.woff2) format("woff2");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Outfit;src:url(fonts/outfit-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  /* Palette Garrigue — theme.dart:7-18 */
+  --calcaire:#F4EFE3; --olive:#3C4520; --olive-clair:#A9B37E;
+  --olive-nuit:#252B12; --terracotta:#C75B39; --chartreuse:#CDF564;
+  --tuile:#D64533; --fond-sombre:#171B0E; --surface-sombre:#1F2414;
+  /* Couche AR — mene_tokens.dart:31-89 (maquettes seulement) */
+  --ivoire:#E9D9B0; --scrim:rgb(20 22 12 / .80); --sur-scrim:#FFF;
+  /* Rôles — thème clair.
+     DEUX niveaux d'encre pour le texte, pas trois : l'échelle d'opacité de
+     l'app (100/70/55 %) ne se transpose pas — sous ~75 % d'olive sur calcaire,
+     le petit texte tombe sous 4,5:1. Les niveaux inférieurs sont réservés au
+     non-texte (--trait, --teinte) et la hiérarchie se fait à la taille et à la
+     graisse. Voir « Écarts assumés », point 5. */
+  --fond:var(--calcaire); --surface:var(--calcaire);
+  --encre:var(--olive);                                        /* 8,87:1 */
+  --encre-2:color-mix(in srgb, var(--olive) 80%, var(--calcaire)); /* 5,17:1 */
+  --trait:color-mix(in srgb, var(--olive) 22%, var(--calcaire));
+  --teinte:color-mix(in srgb, var(--olive) 8%, var(--calcaire));
+  --action:var(--terracotta);                    /* aplats et pictos, non-texte */
+  --action-encre:#A75131;    /* terracotta assombri : petit texte, 4,74:1 */
+  --sur-action:#FFF;
+  --signal:var(--chartreuse); --sur-signal:var(--olive-nuit);
+  --alerte:var(--tuile);
+  /* Mouvement — mene_tokens.dart:90-97 */
+  --rapide:150ms; --pose:200ms; --base:250ms;
+  --courbe:cubic-bezier(.215,.61,.355,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --fond:var(--fond-sombre); --surface:var(--surface-sombre);
+    --encre:var(--calcaire);                  /* 15,26:1 */
+    --encre-2:var(--olive-clair);             /* 7,87:1 sur fond, 7,14:1 sur surface */
+    --trait:color-mix(in srgb, var(--calcaire) 18%, var(--fond-sombre));
+    --teinte:color-mix(in srgb, var(--calcaire) 6%, var(--fond-sombre));
+    --action-encre:#D0795B;  /* terracotta éclairci : 5,48:1 fond, 4,97:1 surface */
+  }
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fond);color:var(--encre);
+  font:400 1rem/1.6 Outfit,system-ui,-apple-system,sans-serif}
+img,svg{max-width:100%}
+/* Les liens en pleine ligne portent la teinte assombrie ET un soulignement :
+   le terracotta pur ne fait que 3,67:1 sur calcaire, insuffisant pour du texte. */
+a{color:var(--action-encre);text-decoration-thickness:1px;text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--action-encre);outline-offset:3px;border-radius:4px}
+
+/* Gouttière canonique de l'app : 24 px */
+.enveloppe{max-width:64rem;margin:0 auto;padding:0 1.5rem}
+.section{padding:4rem 0}
+.section+.section{border-top:1px solid var(--trait)}
+
+/* Wordmark — mene_wordmark.dart:4-29. Interlettrage 3/16 em en petit,
+   2/56 em en grand. Le point final n'a aucun traitement particulier. */
+.wordmark{font-weight:200;letter-spacing:.1875em;line-height:1}
+.wordmark--grand{font-size:clamp(2.75rem,10vw,3.5rem);letter-spacing:.0357em}
+
+/* Titres */
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0 0 1rem}
+h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;line-height:1.2;margin:0 0 1rem}
+h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
+.accroche{font-size:clamp(1.0625rem,2.4vw,1.25rem);font-weight:400;color:var(--encre-2);max-width:38rem}
+.capitale{font-size:.75rem;font-weight:700;letter-spacing:.125em;text-transform:uppercase;color:var(--action-encre)}
+.discret{font-size:.8125rem;color:var(--encre-2)}
+
+/* Chiffres — MeneTokens.styleDistance : w800 + chiffres tabulaires */
+.chiffre{font-weight:800;font-variant-numeric:tabular-nums}
+
+/* Boutons — theme.dart:60-90 : pilule, 52 px, Outfit 800.
+   Le libellé passe de 16 à 20 px : blanc sur terracotta ne fait que 4,21:1, en
+   dessous du seuil AA du texte courant (4,5:1). À 20 px en graisse 800, c'est du
+   « texte large » au sens WCAG, dont le seuil est 3:1 — et la couleur d'action
+   reste un token d'identité qu'on ne retouche pas. */
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+  min-height:52px;padding:0 1.5rem;border-radius:999px;border:0;
+  background:var(--action);color:var(--sur-action);
+  font:800 1.25rem/1 Outfit,sans-serif;text-decoration:none;
+  transition:transform var(--rapide) var(--courbe)}
+.bouton:active{transform:scale(.96)}
+.bouton--creux{background:transparent;color:var(--encre);
+  border:1.5px solid var(--encre-2);font-weight:700}
+.bouton[aria-disabled=true]{background:transparent;color:var(--encre-2);
+  border:1.5px dashed var(--trait);cursor:default}
+
+/* Cartes — rayon 16, aplat teinté, aucun ombrage */
+.carte{background:var(--teinte);border:1px solid var(--trait);border-radius:16px;padding:1.5rem}
+.grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+
+/* Pictos Lucide : trait 2, currentColor */
+.oeil{width:1.5rem;height:1.5rem;stroke:currentColor;stroke-width:2;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+.oeil--action{color:var(--action)}
+
+/* L'app respecte disableAnimationsOf sans exception. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;
+    animation-iteration-count:1!important}
+}
