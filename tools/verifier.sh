@@ -42,8 +42,20 @@ for f in $PAGES; do
   d=$(dirname "$f")
   for r in $(grep -Eoi '(src|href)="[^"#]+"' "$f" \
              | sed -E 's/^[^"]*"//; s/"$//' \
-             | grep -Ev '^(https?:|mailto:|#|/)' | sort -u); do
-    if [ -e "$d/$r" ]; then ok "$f → $r"; else ko "$f → cible morte : $r"; fi
+             | grep -Ev '^(https?:|mailto:|#)' | sort -u); do
+    case "$r" in
+      /mene-app/*)
+        # site de projet GitHub Pages : /mene-app/... se résout depuis la racine du dépôt.
+        cible="${r#/mene-app/}"
+        if [ -e "$cible" ]; then ok "$f → $r"; else ko "$f → cible morte : $r"; fi
+        ;;
+      /*)
+        ko "$f → chemin absolu hors /mene-app/ (pointerait hors du dépôt) : $r"
+        ;;
+      *)
+        if [ -e "$d/$r" ]; then ok "$f → $r"; else ko "$f → cible morte : $r"; fi
+        ;;
+    esac
   done
 done
 if [ -f assets/mene.css ]; then
