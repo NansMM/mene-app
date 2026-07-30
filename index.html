@@ -3,227 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mène — Politique de confidentialité</title>
-<meta name="description" content="Politique de confidentialité de l'application Mène (mesure des boules de pétanque). Aucune donnée collectée, aucun envoi vers un serveur.">
-<style>
-  :root {
-    color-scheme: light dark;
-    --fond: #fbfaf7;
-    --texte: #1c1b18;
-    --doux: #5f5c55;
-    --trait: #e2ded4;
-    --accent: #1f6f4a;
-    --encart: #f1efe8;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fond: #16171a;
-      --texte: #eceae4;
-      --doux: #a5a29a;
-      --trait: #2e3035;
-      --accent: #6ec59a;
-      --encart: #1f2125;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 2.5rem 1.25rem 5rem;
-    background: var(--fond);
-    color: var(--texte);
-    font: 1rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    -webkit-text-size-adjust: 100%;
-  }
-  main { max-width: 40rem; margin: 0 auto; }
-  .marque {
-    font-size: .8rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    font-weight: 600;
-    margin: 0 0 .5rem;
-  }
-  h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 .4rem; }
-  h2 {
-    font-size: 1.12rem;
-    margin: 2.4rem 0 .6rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--trait);
-  }
-  .date { color: var(--doux); font-size: .9rem; margin: 0 0 2rem; }
-  p, li { color: var(--texte); }
-  ul { padding-left: 1.2rem; }
-  li { margin: .3rem 0; }
-  .resume {
-    background: var(--encart);
-    border-left: 3px solid var(--accent);
-    padding: 1rem 1.1rem;
-    border-radius: .35rem;
-  }
-  .resume p { margin: 0; }
-  a { color: var(--accent); }
-  footer {
-    margin-top: 3rem;
-    padding-top: 1.2rem;
-    border-top: 1px solid var(--trait);
-    color: var(--doux);
-    font-size: .9rem;
-  }
-  .langue { margin-top: 4rem; }
-  .langue h2:first-of-type { border-top: none; padding-top: 0; }
-</style>
+<title>Mène — mesure pétanque en réalité augmentée</title>
+<meta name="description" content="Quelle boule tient le point ? Mène mesure les distances boules-cochonnet en réalité augmentée, bord à bord, en centimètres. Aucune donnée collectée.">
+<meta name="theme-color" content="#F4EFE3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171B0E" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="assets/mene.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="alternate" hreflang="fr" href="https://nansmm.github.io/mene-app/">
+<link rel="alternate" hreflang="en" href="https://nansmm.github.io/mene-app/en/">
+<link rel="alternate" hreflang="x-default" href="https://nansmm.github.io/mene-app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mène — mesure pétanque en réalité augmentée">
+<meta property="og:description" content="Quelle boule tient le point ? Mesurez en réalité augmentée, en centimètres.">
+<meta property="og:url" content="https://nansmm.github.io/mene-app/">
+<meta property="og:image" content="https://nansmm.github.io/mene-app/assets/partage-1200x630.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+
+<header class="enveloppe barre">
+  <a class="wordmark" href="./">mène.</a>
+  <nav><a href="en/" hreflang="en" lang="en">English</a></nav>
+</header>
+
 <main>
 
-  <p class="marque">Mène</p>
-  <h1>Politique de confidentialité</h1>
-  <p class="date">Dernière mise à jour : 28 juillet 2026</p>
-
-  <p>Mène est une application de mesure pour la pétanque : elle mesure les
-  distances entre les boules et le cochonnet et désigne la boule qui tient le
-  point. Elle est éditée par <strong>Nans Marchis-Mouren</strong>, particulier,
-  en France. Cette page décrit ce que l'application fait — et ne fait pas — de
-  vos données.</p>
-
-  <div class="resume">
-    <p><strong>En résumé : Mène ne collecte aucune donnée personnelle et
-    n'envoie rien à personne.</strong> Sur Android, la version publiée ne
-    demande même pas la permission d'accéder à Internet ; sur iOS, elle
-    n'effectue aucune requête réseau. Tout ce que l'application produit reste
-    sur votre appareil. Seule exception, extérieure à l'application : les
-    services de réalité augmentée de votre téléphone, décrits plus bas.</p>
-  </div>
-
-  <h2>Caméra</h2>
-  <p>Mène a besoin de la caméra pour mesurer : elle affiche le terrain en
-  réalité augmentée et, en mode automatique, repère les boules. Les images de
-  la caméra sont analysées en direct, sur l'appareil, par l'application
-  elle-même. Elles ne sont <strong>ni enregistrées, ni transmises</strong>, et
-  ne sont pas conservées après l'analyse.</p>
-
-  <p>Une seule image peut être enregistrée : la photo de fin de partie, si
-  vous choisissez de la prendre. Elle est écrite dans un fichier temporaire de
-  l'application, dans le seul but de vous permettre de la partager par la
-  feuille de partage de votre téléphone. La destination est votre choix
-  (messagerie, réseau social, enregistrement dans vos photos…) ; dès que vous
-  partagez la photo, c'est la politique de confidentialité de l'application
-  destinataire qui s'applique.</p>
-
-  <h2>Ce que l'application conserve sur votre appareil</h2>
-  <ul>
-    <li>vos parties et leurs scores ;</li>
-    <li>vos réglages (mode de pointage) ;</li>
-    <li>l'état de vos droits (fonctionnalités débloquées, essais restants).</li>
-  </ul>
-  <p>Ces informations sont stockées dans l'espace privé de l'application sur
-  votre appareil. Elles n'en sortent pas et disparaissent lorsque vous
-  désinstallez l'application.</p>
-
-  <h2>Aucun tiers</h2>
-  <p>Mène n'intègre aucune régie publicitaire, aucun outil de mesure
-  d'audience, aucun outil de rapport de plantage. Aucun prestataire ne reçoit
-  de données de l'application.</p>
-  <p>La réalité augmentée repose sur des composants du système d'exploitation
-  de votre téléphone — ARCore de Google sur Android, ARKit d'Apple sur iOS.
-  Ces composants appartiennent au système et relèvent des politiques de
-  confidentialité de Google et d'Apple, pas de celle de Mène.</p>
-
-  <p>Sur Android : <em>« This application runs on Google Play Services for AR
-  (ARCore), which is provided by Google and governed by the Google Privacy
-  Policy. »</em> Google Play Services for AR est une application système
-  fournie par Google. D'après la documentation de Google, elle peut lui
-  transmettre des identifiants (compte ou appareil), des diagnostics de
-  performance et des informations sur l'usage de ses interfaces, à des fins
-  d'analyse. Ces échanges sont le fait de Google, régis par la
-  <a href="https://policies.google.com/privacy">politique de confidentialité
-  de Google</a> ; Mène n'y a pas accès et n'en reçoit rien.</p>
-
-  <p>De même, si vous installez l'application depuis le Google Play Store, le
-  téléchargement et les mises à jour relèvent de la politique de
-  confidentialité de Google.</p>
-
-  <h2>Enfants</h2>
-  <p>Mène n'est pas destinée aux enfants et ne collecte aucune donnée les
-  concernant.</p>
-
-  <h2>Vos droits</h2>
-  <p>Aucune donnée n'étant collectée, l'éditeur ne détient rien qui vous
-  concerne : il n'y a rien à consulter, corriger, exporter ou supprimer chez
-  lui. Les données locales s'effacent en désinstallant l'application, ou depuis
-  les réglages de votre téléphone (Android : Paramètres → Applications → Mène →
-  Stockage → Effacer les données).</p>
-
-  <h2>Modifications</h2>
-  <p>Toute évolution de cette politique est publiée sur cette page, avec sa
-  date de mise à jour. Si l'application se met un jour à collecter ou à
-  transmettre des données — par exemple un achat intégré, qui passerait par la
-  facturation Google Play —, cette page sera modifiée avant.</p>
-
-  <h2>Contact</h2>
-  <p><a href="mailto:nans.marchismouren@gmail.com">nans.marchismouren@gmail.com</a></p>
-
-  <section class="langue" lang="en">
-    <h2>Privacy policy (English)</h2>
-    <p>Mène is a measuring app for pétanque: it measures the distances between
-    the boules and the jack and tells you which boule is closest. It is
-    published by <strong>Nans Marchis-Mouren</strong>, an individual, in
-    France.</p>
-
-    <div class="resume">
-      <p><strong>In short: Mène collects no personal data and sends nothing to
-      anyone.</strong> On Android, the published build does not even request
-      the Internet permission; on iOS, it makes no network requests. Everything
-      the app produces stays on your device.</p>
+  <!-- 1. Accroche -->
+  <section class="enveloppe accroche-bloc">
+    <div>
+      <p class="capitale">Mesure en réalité augmentée</p>
+      <h1>Qui tient le point&#8239;?</h1>
+      <p class="accroche">Mène mesure les distances boules-cochonnet en réalité
+      augmentée, bord à bord, en centimètres — et désigne la boule qui tient le
+      point.</p>
+      <div class="magasins">
+        <span class="bouton" aria-disabled="true">Bientôt sur Google&nbsp;Play</span>
+        <span class="bouton" aria-disabled="true">Bientôt sur l'App&nbsp;Store</span>
+      </div>
+      <p class="discret">Mène est en test fermé.</p>
     </div>
-
-    <p><strong>Camera.</strong> Mène needs the camera to measure: it shows the
-    ground in augmented reality and, in automatic mode, locates the boules.
-    Camera frames are analysed live, on the device, by the app itself. They are
-    neither stored nor transmitted, and are not kept after analysis. The only
-    image that may be saved is the end-of-game photo, if you choose to take
-    one: it is written to a temporary file solely so that you can share it
-    through your phone's share sheet. Once you share it, the receiving app's
-    privacy policy applies.</p>
-
-    <p><strong>Stored on your device.</strong> Your games and scores, your
-    settings (measuring mode) and your entitlements (unlocked features,
-    remaining trials). This data stays in the app's private storage and is
-    removed when you uninstall the app.</p>
-
-    <p><strong>No third parties.</strong> No advertising, no analytics, no
-    crash reporting. Augmented reality relies on operating-system components
-    (Google ARCore, Apple ARKit), which are governed by Google's and Apple's
-    own privacy policies; so is distribution through the Google Play Store.
-    On Android: <em>“This application runs on Google Play Services for AR
-    (ARCore), which is provided by Google and governed by the Google Privacy
-    Policy.”</em> Per Google's documentation, that system app may send Google
-    identifiers (account or device), performance diagnostics and API usage
-    information for analytics purposes. Those exchanges are Google's, governed
-    by the <a href="https://policies.google.com/privacy">Google Privacy
-    Policy</a>; Mène has no access to them.</p>
-
-    <p><strong>Children.</strong> Mène is not directed to children and collects
-    no data about them.</p>
-
-    <p><strong>Your rights.</strong> Since no data is collected, the publisher
-    holds nothing about you. Local data is erased by uninstalling the app or
-    clearing its storage in your phone's settings.</p>
-
-    <p><strong>Changes.</strong> Any change to this policy is published on this
-    page with its update date. Should the app ever start collecting or
-    transmitting data — for instance an in-app purchase, which would go through
-    Google Play billing — this page will be updated beforehand.</p>
-
-    <p><strong>Contact.</strong>
-    <a href="mailto:nans.marchismouren@gmail.com">nans.marchismouren@gmail.com</a></p>
+    <figure class="tel maquette" id="maquette-mesure">
+      <div class="tel__ecran">
+        <!-- Sol dessiné, pas une photo : c'est une reconstitution assumée. -->
+        <svg class="sol" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="180" height="320" fill="#6E6455"/>
+          <g fill="#7D7364">
+            <circle cx="18" cy="44" r="3"/><circle cx="57" cy="27" r="2"/><circle cx="99" cy="52" r="3.5"/>
+            <circle cx="141" cy="35" r="2.5"/><circle cx="33" cy="96" r="2"/><circle cx="75" cy="120" r="3"/>
+            <circle cx="123" cy="104" r="2"/><circle cx="162" cy="132" r="3"/><circle cx="9" cy="164" r="2.5"/>
+            <circle cx="51" cy="188" r="3"/><circle cx="93" cy="172" r="2"/><circle cx="135" cy="196" r="3.5"/>
+            <circle cx="24" cy="236" r="2"/><circle cx="66" cy="260" r="3"/><circle cx="108" cy="244" r="2.5"/>
+            <circle cx="150" cy="268" r="2"/><circle cx="39" cy="300" r="3"/><circle cx="117" cy="292" r="2"/>
+          </g>
+          <g fill="#5F5648">
+            <circle cx="30" cy="62" r="2"/><circle cx="84" cy="40" r="1.5"/><circle cx="126" cy="70" r="2.5"/>
+            <circle cx="45" cy="140" r="2"/><circle cx="105" cy="132" r="1.5"/><circle cx="156" cy="158" r="2"/>
+            <circle cx="15" cy="208" r="2.5"/><circle cx="72" cy="220" r="1.5"/><circle cx="129" cy="232" r="2"/>
+            <circle cx="54" cy="278" r="2"/><circle cx="144" cy="306" r="1.5"/>
+          </g>
+          <!-- Couche AR : filets, cochonnet, anneaux. Chartreuse #CDF564,
+               ivoire #E9D9B0. Géométries de ar_overlay.dart. -->
+          <g stroke="#CDF564" fill="none" stroke-linecap="round">
+            <path d="M90 128 L54 176" stroke-width="5" opacity=".28"/>
+            <path d="M90 128 L54 176" stroke-width="1.6"/>
+            <path d="M90 128 L128 186" stroke-width="5" opacity=".28"/>
+            <path d="M90 128 L128 186" stroke-width="1.6"/>
+            <path d="M90 128 L112 250" stroke-width="5" opacity=".28"/>
+            <path d="M90 128 L112 250" stroke-width="1.6"/>
+          </g>
+          <circle cx="90" cy="128" r="6" fill="#E9D9B0"/>
+          <circle cx="90" cy="128" r="9" fill="none" stroke="#CDF564" stroke-width="2"/>
+          <g fill="none">
+            <circle cx="54" cy="176" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="54" cy="176" r="22" stroke="#CDF564" stroke-width="2.4"/>
+            <circle cx="128" cy="186" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="128" cy="186" r="22" stroke="#CDF564" stroke-width="2.4"/>
+            <circle cx="112" cy="250" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="112" cy="250" r="22" stroke="#CDF564" stroke-width="2.4"/>
+          </g>
+          <g font-family="Outfit" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">
+            <text x="54" y="181">1</text><text x="128" y="191">2</text><text x="112" y="255">3</text>
+          </g>
+          <!-- Pastilles de distance : rang 1 en chartreuse pleine, les autres sur scrim -->
+          <g class="chiffre" font-family="Outfit" font-size="13" text-anchor="middle">
+            <rect x="30" y="140" width="48" height="19" rx="9.5" fill="#CDF564"/>
+            <text x="54" y="154" fill="#252B12">12,4 cm</text>
+            <rect x="104" y="150" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
+            <text x="128" y="164" fill="#FFF">23,8 cm</text>
+            <rect x="88" y="214" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
+            <text x="112" y="228" fill="#FFF">41,0 cm</text>
+          </g>
+        </svg>
+        <div class="volet">
+          <div class="volet__poignee"></div>
+          <p class="volet__consigne">La boule 1 tient le point</p>
+          <ol class="podium">
+            <li class="rang rang--un"><span class="rang__jeton">1</span>Boule 1<span class="rang__val">12,4 cm</span></li>
+            <li class="rang"><span class="rang__jeton">2</span>Boule 2<span class="rang__val">23,8 cm</span></li>
+            <li class="rang"><span class="rang__jeton">3</span>Boule 3<span class="rang__val">41,0 cm</span></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption class="reconstitution">Reconstitution de l'écran de mesure</figcaption>
+    </figure>
   </section>
 
-  <footer>
-    Mène — application de mesure pour la pétanque.
-    Éditeur : Nans Marchis-Mouren.
-  </footer>
+  <!-- 2. Fonctionnement -->
+  <section class="enveloppe section" id="fonctionnement">
+    <h2>Ni mètre ruban, ni discussion</h2>
+    <p class="accroche">Posez le repère sur le cochonnet, puis sur chaque boule&nbsp;:
+    Mène mesure les distances bord à bord en réalité augmentée et désigne la
+    boule qui tient le point.</p>
+    <div class="etapes">
+      <div class="etape">
+        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
+        <div><h3>Visez le cochonnet</h3>
+          <p>Balayez lentement le sol&nbsp;: l'application accroche le plan, puis
+          vous posez le repère au réticule.</p></div>
+      </div>
+      <div class="etape">
+        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
+        <div><h3>Visez chaque boule</h3>
+          <p>Un repère par boule. Les distances s'affichent en direct, en
+          centimètres, de bord à bord.</p></div>
+      </div>
+      <div class="etape">
+        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>
+        <div><h3>L'application tranche</h3>
+          <p>Le classement se fige et la boule qui tient le point est
+          désignée. Ou pas&nbsp;: voir plus bas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Ce que fait Mène -->
+  <section class="enveloppe section" id="fonctions">
+    <h2>Ce que fait Mène</h2>
+    <div class="grille">
+      <div class="carte">
+        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
+        <h3>Les distances, bord à bord</h3>
+        <p>En centimètres, du bord de la boule au bord du cochonnet — pas de
+        centre à centre.</p>
+      </div>
+      <div class="carte">
+        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+        <h3>Et quand c'est trop serré, elle le dit</h3>
+        <p>Sous un écart de deux centimètres entre les deux premières, Mène
+        s'abstient au lieu de désigner&nbsp;: «&#8239;Trop serré pour trancher —
+        sors le mètre.&#8239;»</p>
+      </div>
+      <div class="carte">
+        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        <h3>Le compte des points</h3>
+        <p>Attribuez chaque boule à son équipe d'un tap&nbsp;: le score de la
+        mène s'affiche.</p>
+      </div>
+      <div class="carte">
+        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>
+        <h3>La partie jusqu'à 13</h3>
+        <p>Score, annonce de victoire, fanny, historique des parties et détail
+        mène par mène.</p>
+      </div>
+      <div class="carte">
+        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+        <h3>La photo de fin de partie</h3>
+        <p>Une photo cadrée aux couleurs de l'application, à envoyer à qui vous
+        voulez — avec un cadre spécial pour la fanny.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Deux façons de pointer -->
+  <section class="enveloppe section" id="pointage">
+    <h2>Deux façons de pointer</h2>
+    <div class="duo">
+      <div class="carte">
+        <h3>Manuel</h3>
+        <p>Vous visez chaque objet au réticule. C'est le mode gratuit, et celui
+        qui marche partout.</p>
+      </div>
+      <div class="carte">
+        <h3>Automatique</h3>
+        <p>L'application repère les boules elle-même — en plein jour, sur
+        gravier, sable ou terre, à un à trois mètres. Hors de cette enveloppe,
+        le mode manuel prend le relais.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Gratuit et payant -->
+  <section class="enveloppe section" id="offre">
+    <h2>Gratuit et payant</h2>
+    <div class="duo">
+      <div class="carte">
+        <h3>Gratuit, pour toujours</h3>
+        <p>La mesure manuelle complète&nbsp;: poser les repères, lire les
+        distances, voir quelle boule tient le point. Sans publicité, sans
+        compte.</p>
+      </div>
+      <div class="carte">
+        <h3>Un achat unique — pas d'abonnement</h3>
+        <ul class="liste">
+          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Le comptage des points de la mène</li>
+          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>La détection automatique des boules</li>
+          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Les parties, les scores et l'historique</li>
+          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Le partage du verdict en photo</li>
+        </ul>
+        <p class="discret">Pendant la beta, tout se débloque librement dans
+        l'application.</p>
+      </div>
+    </div>
+    <figure class="tel maquette" id="maquette-accueil">
+      <div class="tel__ecran">
+        <div class="accueil">
+          <div class="accueil__haut">
+            <svg class="oeil accueil__info" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </div>
+          <div class="accueil__milieu">
+            <p class="wordmark wordmark--maquette">mène.</p>
+            <p class="accueil__slogan">Qui tient le point&#8239;?</p>
+          </div>
+          <div class="accueil__illustration">
+            <!-- Géométrie recopiée de lib/ui/core/widgets/boules_illustration.dart (dépôt mene), pas dérivée : aucune synchronisation automatique. -->
+            <svg class="accueil__silhouette" viewBox="0 0 250 200" aria-hidden="true">
+              <g fill="none" stroke-linecap="round">
+                <path d="M120.85 78.53 L128.62 70.59" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4"/>
+                <path d="M155.25 100.85 L142.10 72.86" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>
+                <circle cx="168" cy="128" r="27" stroke="currentColor" stroke-width="2.5" opacity=".55"/>
+                <circle cx="95" cy="105" r="34" stroke="currentColor" stroke-width="2.5"/>
+              </g>
+              <circle cx="137" cy="62" r="9" fill="#C75B39"/>
+            </svg>
+          </div>
+          <div class="accueil__bas">
+            <span class="bouton">Mesurer</span>
+            <span class="bouton bouton--creux">Parties</span>
+          </div>
+        </div>
+      </div>
+      <figcaption class="reconstitution">Reconstitution de l'écran d'accueil</figcaption>
+    </figure>
+  </section>
+
+  <!-- 6. Vie privée -->
+  <section class="enveloppe section" id="vie-privee">
+    <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+    <h2>Mène ne collecte rien et n'envoie rien</h2>
+    <p class="accroche">La version Android ne demande même pas la permission
+    d'accéder à Internet. Les images de la caméra sont analysées sur l'appareil.
+    Vos parties restent sur votre téléphone.</p>
+    <p><a class="bouton bouton--creux" href="confidentialite/">Lire la politique de confidentialité</a></p>
+  </section>
+
+  <!-- 7. Ce qu'il vous faut -->
+  <section class="enveloppe section" id="materiel">
+    <h2>Ce qu'il vous faut</h2>
+    <p>Un téléphone compatible avec la réalité augmentée — ARCore sur Android,
+    ARKit sur iPhone — et un sol dont l'application détecte le plan. Sur un
+    appareil incompatible, Mène le dit et n'essaie pas de mesurer.</p>
+    <p><a href="https://developers.google.com/ar/devices">Liste des appareils
+    compatibles ARCore</a></p>
+  </section>
 
 </main>
+
+<footer class="enveloppe pied discret">
+  <span>Mène — application de mesure pour la pétanque.<br>Éditeur&nbsp;: Nans Marchis-Mouren, particulier, France.</span>
+  <a href="mailto:nans.marchismouren@gmail.com">nans.marchismouren@gmail.com</a>
+  <a href="confidentialite/">Confidentialité</a>
+  <a href="en/" hreflang="en" lang="en">English</a>
+  <span>Police <a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a> (OFL) ·
+  Pictogrammes <a href="https://lucide.dev">Lucide</a> (MIT)</span>
+</footer>
+
 </body>
 </html>

@@ -47,7 +47,10 @@ for f in $PAGES; do
       /mene-app/*)
         # site de projet GitHub Pages : /mene-app/... se résout depuis la racine du dépôt.
         cible="${r#/mene-app/}"
-        if [ -e "$cible" ]; then ok "$f → $r"; else ko "$f → cible morte : $r"; fi
+        # "/mene-app/" seul se dépouille en chaîne vide : c'est la racine du
+        # dépôt elle-même (celle où le script s'est déjà placé), pas une
+        # cible manquante — [ -e "" ] serait toujours faux sinon.
+        if [ -z "$cible" ] || [ -e "$cible" ]; then ok "$f → $r"; else ko "$f → cible morte : $r"; fi
         ;;
       /*)
         ko "$f → chemin absolu hors /mene-app/ (pointerait hors du dépôt) : $r"
