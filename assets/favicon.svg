@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <!-- Géométrie recopiée de lib/ui/core/widgets/boules_illustration.dart
+       (dépôt mene), pas dérivée — aucune synchronisation automatique ; si le
+       painter change, mettre ce fichier à jour à la main. -->
   <style>
     .fond{fill:#F4EFE3} .trait{stroke:#3C4520}
     @media (prefers-color-scheme:dark){.fond{fill:#171B0E} .trait{stroke:#F4EFE3}}

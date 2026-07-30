@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 200" role="img"
      aria-label="Deux boules de pétanque et un cochonnet, reliés par des filets de mesure">
   <!-- Géométrie recopiée de BoulesIllustrationPainter (grille 250x200).
-       currentColor pour le trait : l'illustration s'inverse en thème sombre. -->
+       currentColor pour le trait : l'illustration s'inverse en thème sombre.
+       ATTENTION : recopiée depuis lib/ui/core/widgets/boules_illustration.dart
+       du dépôt mene, pas dérivée — aucune synchronisation automatique ; si le
+       painter change, mettre ce fichier à jour à la main. -->
   <g fill="none" stroke-linecap="round">
     <!-- filets pointillés, terracotta -->
     <path d="M120.85 78.53 L128.62 70.59" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4"/>
