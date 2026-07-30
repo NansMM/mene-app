@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 200" role="img"
+     aria-label="Deux boules de pétanque et un cochonnet, reliés par des filets de mesure">
+  <!-- Géométrie recopiée de BoulesIllustrationPainter (grille 250x200).
+       currentColor pour le trait : l'illustration s'inverse en thème sombre. -->
+  <g fill="none" stroke-linecap="round">
+    <!-- filets pointillés, terracotta -->
+    <path d="M120.85 78.53 L128.62 70.59" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <path d="M155.25 100.85 L142.10 72.86" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>
+    <!-- boule arrière, atténuée : c'est elle qui donne la profondeur -->
+    <circle cx="168" cy="128" r="27" stroke="currentColor" stroke-width="2.5" opacity=".55"/>
+    <!-- boule avant -->
+    <circle cx="95" cy="105" r="34" stroke="currentColor" stroke-width="2.5"/>
+  </g>
+  <!-- cochonnet, plein, terracotta -->
+  <circle cx="137" cy="62" r="9" fill="#C75B39"/>
+</svg>

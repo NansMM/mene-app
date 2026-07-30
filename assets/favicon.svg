@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <style>
+    .fond{fill:#F4EFE3} .trait{stroke:#3C4520}
+    @media (prefers-color-scheme:dark){.fond{fill:#171B0E} .trait{stroke:#F4EFE3}}
+  </style>
+  <rect class="fond" width="160" height="160" rx="34"/>
+  <g transform="translate(80 80) scale(0.96) translate(-128 -104)">
+    <g fill="none" stroke-linecap="round">
+      <path d="M120.85 78.53 L128.62 70.59" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4"/>
+      <path d="M155.25 100.85 L142.10 72.86" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>
+      <circle class="trait" cx="168" cy="128" r="27" stroke-width="2.5" opacity=".55"/>
+      <circle class="trait" cx="95" cy="105" r="34" stroke-width="2.5"/>
+    </g>
+    <circle cx="137" cy="62" r="9" fill="#C75B39"/>
+  </g>
+</svg>
