@@ -65,35 +65,39 @@
           </g>
           <!-- Couche AR : filets, cochonnet, anneaux. Chartreuse #CDF564,
                ivoire #E9D9B0. Géométries de ar_overlay.dart. -->
+          <!-- La scène tient entre y=30 et y=185 : le volet couvre à partir de
+               y=190, et tout ce qui passe dessous disparaît. Les trois boules
+               s'éloignent du cochonnet dans l'ordre du podium. -->
           <g stroke="#CDF564" fill="none" stroke-linecap="round">
-            <path d="M90 128 L54 176" stroke-width="5" opacity=".28"/>
-            <path d="M90 128 L54 176" stroke-width="1.6"/>
-            <path d="M90 128 L128 186" stroke-width="5" opacity=".28"/>
-            <path d="M90 128 L128 186" stroke-width="1.6"/>
-            <path d="M90 128 L112 250" stroke-width="5" opacity=".28"/>
-            <path d="M90 128 L112 250" stroke-width="1.6"/>
+            <path d="M92 46 L60 92" stroke-width="5" opacity=".28"/>
+            <path d="M92 46 L60 92" stroke-width="1.6"/>
+            <path d="M92 46 L144 112" stroke-width="5" opacity=".28"/>
+            <path d="M92 46 L144 112" stroke-width="1.6"/>
+            <path d="M92 46 L80 158" stroke-width="5" opacity=".28"/>
+            <path d="M92 46 L80 158" stroke-width="1.6"/>
           </g>
-          <circle cx="90" cy="128" r="6" fill="#E9D9B0"/>
-          <circle cx="90" cy="128" r="9" fill="none" stroke="#CDF564" stroke-width="2"/>
+          <circle cx="92" cy="46" r="6" fill="#E9D9B0"/>
+          <circle cx="92" cy="46" r="9" fill="none" stroke="#CDF564" stroke-width="2"/>
           <g fill="none">
-            <circle cx="54" cy="176" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="54" cy="176" r="22" stroke="#CDF564" stroke-width="2.4"/>
-            <circle cx="128" cy="186" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="128" cy="186" r="22" stroke="#CDF564" stroke-width="2.4"/>
-            <circle cx="112" cy="250" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="112" cy="250" r="22" stroke="#CDF564" stroke-width="2.4"/>
+            <circle cx="60" cy="92" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="60" cy="92" r="22" stroke="#CDF564" stroke-width="2.4"/>
+            <circle cx="144" cy="112" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="144" cy="112" r="22" stroke="#CDF564" stroke-width="2.4"/>
+            <circle cx="80" cy="158" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
+            <circle cx="80" cy="158" r="22" stroke="#CDF564" stroke-width="2.4"/>
           </g>
           <g font-family="Outfit" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">
-            <text x="54" y="181">1</text><text x="128" y="191">2</text><text x="112" y="255">3</text>
+            <text x="60" y="97">1</text><text x="144" y="117">2</text><text x="80" y="163">3</text>
           </g>
-          <!-- Pastilles de distance : rang 1 en chartreuse pleine, les autres sur scrim -->
+          <!-- Pastilles de distance : rang 1 en chartreuse pleine, les autres sur
+               scrim. Posées à CÔTÉ de leur anneau, jamais par-dessus le trait. -->
           <g class="chiffre" font-family="Outfit" font-size="13" text-anchor="middle">
-            <rect x="30" y="140" width="48" height="19" rx="9.5" fill="#CDF564"/>
-            <text x="54" y="154" fill="#252B12">12,4 cm</text>
-            <rect x="104" y="150" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
-            <text x="128" y="164" fill="#FFF">23,8 cm</text>
-            <rect x="88" y="214" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
-            <text x="112" y="228" fill="#FFF">41,0 cm</text>
+            <rect x="6" y="48" width="48" height="19" rx="9.5" fill="#CDF564"/>
+            <text x="30" y="62" fill="#252B12">12,4 cm</text>
+            <rect x="118" y="68" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
+            <text x="142" y="82" fill="#FFF">23,8 cm</text>
+            <rect x="6" y="148" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
+            <text x="30" y="162" fill="#FFF">41,0 cm</text>
           </g>
         </svg>
         <div class="volet">
