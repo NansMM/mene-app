@@ -116,6 +116,35 @@ h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
 .pied{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--trait);
   display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:baseline}
 
+/* Vitrine (T7) — accroche et sections de la page d'accueil FR/EN.
+   Styles partagés au niveau des pages : montés ici plutôt que dans un
+   <style> local, par décision du partenaire humain (écart au plan T7). */
+.barre{display:flex;align-items:baseline;justify-content:space-between;
+  padding:1.5rem 0;gap:1rem}
+.barre .wordmark{font-size:1.375rem;color:var(--encre);text-decoration:none}
+.accroche-bloc{display:grid;gap:3rem;align-items:center;padding:2rem 0 4rem;
+  grid-template-columns:1fr}
+@media (min-width:56rem){.accroche-bloc{grid-template-columns:1.1fr .9fr}}
+.magasins{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 .75rem}
+.etapes{counter-reset:etape}
+.etape{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 0}
+.etape+.etape{border-top:1px solid var(--trait)}
+.etape .oeil{color:var(--action);margin-top:.2rem}
+.duo{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:44rem){.duo{grid-template-columns:1fr 1fr}}
+.liste{list-style:none;padding:0;margin:1rem 0 0}
+.liste li{display:flex;gap:.625rem;align-items:flex-start;margin:.625rem 0}
+.liste .oeil{width:1.125rem;height:1.125rem;margin-top:.3rem;color:var(--action)}
+.maquette{display:flex;justify-content:center}
+/* Collision avec .pied ci-dessus (posé par T3 pour les pages légales, où le
+   pied est imbriqué dans <main class="legal"> et hérite de son
+   padding-bottom). Sur la vitrine, <footer class="enveloppe pied"> est un
+   enfant direct de <body> : le sélecteur body>.pied cible ce seul contexte
+   (spécificité 0,1,1 > 0,1,0, donc il l'emporte sans toucher .pied de base)
+   et laisse les deux politiques déjà publiées inchangées. */
+body>.pied{margin-top:0;padding:3rem 0;gap:.75rem 2rem}
+body>.pied a{color:var(--encre-2)}
+
 /* L'app respecte disableAnimationsOf sans exception. */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;
