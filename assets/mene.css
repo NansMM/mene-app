@@ -63,9 +63,16 @@ img,svg{max-width:100%}
 a{color:var(--action-encre);text-decoration-thickness:1px;text-underline-offset:2px}
 :focus-visible{outline:2px solid var(--action-encre);outline-offset:3px;border-radius:4px}
 
-/* Gouttière canonique de l'app : 24 px */
-.enveloppe{max-width:64rem;margin:0 auto;padding:0 1.5rem}
-.section{padding:4rem 0}
+/* Gouttière canonique de l'app : 24 px.
+   PIÈGE : toute classe posée SUR .enveloppe et déclarée PLUS BAS dans ce
+   fichier avec la forme courte « padding: X 0 » remet cette gouttière à zéro —
+   la forme courte écrit les quatre côtés, pas seulement le vertical, et le
+   contenu vient coller aux bords de l'écran. C'est arrivé aux cinq classes
+   compagnes (.barre, .accroche-bloc, .section, .legal, body>.pied) d'un coup.
+   Règle : une classe qui se combine à .enveloppe règle son rythme vertical
+   avec padding-block, jamais avec padding. */
+.enveloppe{max-width:64rem;margin:0 auto;padding-inline:1.5rem}
+.section{padding-block:4rem}
 .section+.section{border-top:1px solid var(--trait)}
 
 /* Wordmark — mene_wordmark.dart:4-29. Interlettrage 3/16 em en petit,
@@ -118,7 +125,7 @@ h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
 
 /* Pages légales — texte long (.legal), encart de résumé (.resume) et pied de
    page commun (.pied). Partagé entre la politique FR et son pendant EN (T5). */
-.legal{max-width:40rem;margin:0 auto;padding:2.5rem 0 5rem}
+.legal{max-width:40rem;margin:0 auto;padding-block:2.5rem 5rem}
 .legal h2{font-size:1.125rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid var(--trait)}
 .legal ul{padding-left:1.25rem}
 .legal li{margin:.3rem 0}
@@ -132,9 +139,9 @@ h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
    Styles partagés au niveau des pages : montés ici plutôt que dans un
    <style> local, par décision du partenaire humain (écart au plan T7). */
 .barre{display:flex;align-items:baseline;justify-content:space-between;
-  padding:1.5rem 0;gap:1rem}
+  padding-block:1.5rem;gap:1rem}
 .barre .wordmark{font-size:1.375rem;color:var(--encre);text-decoration:none}
-.accroche-bloc{display:grid;gap:3rem;align-items:center;padding:2rem 0 4rem;
+.accroche-bloc{display:grid;gap:3rem;align-items:center;padding-block:2rem 4rem;
   grid-template-columns:1fr}
 @media (min-width:56rem){.accroche-bloc{grid-template-columns:1.1fr .9fr}}
 .magasins{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 .75rem}
@@ -148,6 +155,11 @@ h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
 .liste li{display:flex;gap:.625rem;align-items:flex-start;margin:.625rem 0}
 .liste .oeil{width:1.125rem;height:1.125rem;margin-top:.3rem;color:var(--action)}
 .maquette{display:flex;justify-content:center}
+/* Dans l'accroche, la maquette est une cellule de grille et c'est le gap de
+   .accroche-bloc qui l'écarte du texte. En section, elle suit un bloc de cartes
+   sans rien entre les deux : figure porte margin:0 (posé par figure.tel) et se
+   retrouve collée au bord de la carte du dessus. */
+.section>.maquette{margin-top:2.5rem}
 
 /* Maquettes d'écran (T8) — reconstitutions, pas des captures : aucune
    capture n'existe (l'émulateur ne rend pas l'AR, l'écran de mesure demande
@@ -208,7 +220,7 @@ figure.tel{margin:0;display:flex;flex-direction:column;align-items:center;gap:.6
    enfant direct de <body> : le sélecteur body>.pied cible ce seul contexte
    (spécificité 0,1,1 > 0,1,0, donc il l'emporte sans toucher .pied de base)
    et laisse les deux politiques déjà publiées inchangées. */
-body>.pied{margin-top:0;padding:3rem 0;gap:.75rem 2rem}
+body>.pied{margin-top:0;padding-block:3rem;gap:.75rem 2rem}
 body>.pied a{color:var(--encre-2)}
 
 /* L'app respecte disableAnimationsOf sans exception. */
