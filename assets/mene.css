@@ -29,6 +29,12 @@
   --teinte:color-mix(in srgb, var(--olive) 8%, var(--calcaire));
   --action:var(--terracotta);                    /* aplats et pictos, non-texte */
   --action-encre:#A75131;    /* terracotta assombri : petit texte, 4,74:1 */
+  /* Le même terracotta assombri, mais en APLAT sous du blanc : 5,43:1, donc
+     au-dessus du seuil du texte courant (4,5:1) là où --action n'atteint que
+     4,21:1. Défini hors du bloc sombre, comme --action : un aplat de marque ne
+     bascule pas avec le thème. Ne pas le remplacer par var(--action-encre),
+     qui vaut #D0795B en thème sombre — blanc dessus n'y ferait que 3,20:1. */
+  --action-fonce:#A75131;
   --sur-action:#FFF;
   --signal:var(--chartreuse); --sur-signal:var(--olive-nuit);
   --alerte:var(--tuile);
@@ -179,6 +185,15 @@ figure.tel{margin:0;display:flex;flex-direction:column;align-items:center;gap:.6
 .accueil__milieu{flex:2}
 .accueil__bas{flex:3;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
 .accueil .bouton{min-height:44px;font-size:.875rem;width:100%}
+/* La maquette réduit le libellé à 14 px pour rester à l'échelle de l'écran :
+   ce n'est donc plus du « texte large » au sens WCAG (≥ 18,66 px en gras) et le
+   seuil remonte de 3:1 à 4,5:1 — blanc sur terracotta (4,21:1) n'y suffit plus,
+   exactement la panne que le passage des boutons à 20 px avait écartée. On
+   garde la taille, qui EST la proportion, et on assombrit l'aplat :
+   blanc sur #A75131 = 5,43:1. Le :not() est nécessaire — .accueil .bouton
+   (0,2,0) l'emporterait sur .bouton--creux (0,1,0) et remplirait le bouton
+   creux « Parties », dont le libellé tient déjà son contraste (--encre). */
+.accueil .bouton:not(.bouton--creux){background:var(--action-fonce)}
 /* Compléments accueil — remplacent les style= en ligne du brief T8 (aucun
    style= toléré) ; nommés dans l'esprit du BEM déjà en place ci-dessus. */
 .wordmark--maquette{font-size:2.25rem;letter-spacing:.0357em;margin:0}
