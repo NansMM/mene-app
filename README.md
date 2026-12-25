@@ -31,6 +31,18 @@ tranché : la télémétrie de Google Play Services for AR. Cette page la décri
 c'est le paragraphe ARCore **de cette page** qu'il faudra retoucher, pas
 l'inverse.
 
+**La vitrine suit l'app, version par version.** Elle décrit la 0.20.3. Elle
+tutoie, comme l'app ; la politique, elle, vouvoie. À relire à chaque version :
+ce qui est gratuit et ce qui s'achète, les langues, le statut sur Google Play.
+Ne pas annoncer de chiffre de précision ni de prix qui ne soit pas vérifié.
+
+**`index.html` et `en/index.html` sont jumeaux**, écrits à la main : toute
+modification se reporte dans l'autre langue. La démonstration du haut de page
+rejoue le mode auto sans JavaScript : quatre boutons radio par boule (équipe
+devinée, équipe 1, équipe 2, sans équipe), et le CSS qui en déduit couleurs et
+score. Elle suit l'app : le cycle d'un toucher est celui d'`Attribution.kt`, le
+comptage celui de `Score.kt`. Les coordonnées viennent de `tools/visuels/`.
+
 **Aucune sous-ressource externe.** Pas de CDN, pas de Google Fonts, pas de
 mesure d'audience, pas de JavaScript. Un site qui affirme « aucun tiers » ne peut
 pas en charger un. `tools/verifier.sh` le contrôle.
@@ -49,4 +61,5 @@ Liste de contrôle avant de pousser sur `main` :
 - [ ] mobile étroit (360 px) et large : aucun débordement horizontal ;
 - [ ] onglet réseau du navigateur : aucune requête vers un autre hôte ;
 - [ ] navigation au clavier : ordre logique, focus visible partout ;
+- [ ] la démonstration se joue jusqu'au bout, à la souris et au clavier ;
 - [ ] les `hreflang` sont symétriques dans les deux sens.

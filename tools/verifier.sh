@@ -9,7 +9,7 @@ ko(){ printf 'KO  %s\n' "$*"; printf 'x\n' >> "$PANNES"; }
 ok(){ printf 'ok  %s\n' "$*"; }
 
 PAGES="index.html en/index.html confidentialite/index.html en/privacy/index.html 404.html"
-ATTENDUS=".nojekyll sitemap.xml assets/mene.css assets/fonts/OFL.txt"
+ATTENDUS=".nojekyll sitemap.xml assets/mene.css assets/fonts/OFL.txt assets/partage-fr.jpg assets/partage-en.jpg"
 
 echo "— présence"
 for f in $PAGES $ATTENDUS; do
@@ -25,8 +25,8 @@ done
 echo "— aucune sous-ressource externe"
 for f in $PAGES; do
   [ -f "$f" ] || continue
-  if grep -Eoi '(src|rel="stylesheet"[^>]*href)="[^"]*"' "$f" \
-     | grep -Eq '"(https?:)?//'; then
+  if grep -Eoi '(src|srcset|rel="stylesheet"[^>]*href)="[^"]*"' "$f" \
+     | grep -Eq '["[:space:],](https?:)?//'; then
     ko "$f charge une sous-ressource externe"
   else ok "$f"; fi
 done
@@ -40,8 +40,10 @@ echo "— les cibles locales existent"
 for f in $PAGES; do
   [ -f "$f" ] || continue
   d=$(dirname "$f")
-  for r in $(grep -Eoi '(src|href)="[^"#]+"' "$f" \
-             | sed -E 's/^[^"]*"//; s/"$//' \
+  # srcset : plusieurs candidats « url largeur » séparés par des virgules.
+  for r in $({ grep -Eoi '(src|href)="[^"#]+"' "$f" | sed -E 's/^[^"]*"//; s/"$//'
+               grep -Eoi 'srcset="[^"]+"' "$f" | sed -E 's/^[^"]*"//; s/"$//' \
+                 | tr ',' '\n' | awk 'NF{print $1}'; } \
              | grep -Ev '^(https?:|mailto:|#)' | sort -u); do
     case "$r" in
       /mene-app/*)

@@ -1,6 +1,10 @@
-/* Système de design de Mène, transposé de lib/ui/core/themes/.
-   Les valeurs sont RECOPIÉES du Dart, elles n'en sont pas dérivées : si les
-   tokens « Garrigue » changent, ce fichier ne le saura pas. */
+/* Système de design de Mène, transposé de :core:designsystem (Garrigue.kt et
+   MeneTokens.kt, version 0.20.3). Les valeurs sont RECOPIÉES du Kotlin, elles
+   n'en sont pas dérivées : si les tokens changent, ce fichier ne le saura pas.
+
+   Deux mondes, comme dans l'app :
+   - la caméra (.camera, .sombre) : scrim olive, chartreuse, indépendante du thème ;
+   - les écrans (le reste) : calcaire en clair, fond sombre en sombre. */
 
 @font-face{font-family:Outfit;src:url(fonts/outfit-200.woff2) format("woff2");font-weight:200;font-style:normal;font-display:swap}
 @font-face{font-family:Outfit;src:url(fonts/outfit-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -10,221 +14,323 @@
 
 :root{
   color-scheme:light dark;
-  /* Palette Garrigue — theme.dart:7-18 */
-  --calcaire:#F4EFE3; --olive:#3C4520; --olive-clair:#A9B37E;
-  --olive-nuit:#252B12; --terracotta:#C75B39; --chartreuse:#CDF564;
-  --tuile:#D64533; --fond-sombre:#171B0E; --surface-sombre:#1F2414;
-  /* Couche AR — mene_tokens.dart:31-89 (maquettes seulement) */
-  --ivoire:#E9D9B0; --scrim:rgb(20 22 12 / .80); --sur-scrim:#FFF;
-  /* Rôles — thème clair.
-     DEUX niveaux d'encre pour le texte, pas trois : l'échelle d'opacité de
-     l'app (100/70/55 %) ne se transpose pas — sous ~75 % d'olive sur calcaire,
-     le petit texte tombe sous 4,5:1. Les niveaux inférieurs sont réservés au
-     non-texte (--trait, --teinte) et la hiérarchie se fait à la taille et à la
-     graisse. Voir « Écarts assumés », point 5. */
-  --fond:var(--calcaire); --surface:var(--calcaire);
-  --encre:var(--olive);                                        /* 8,87:1 */
-  --encre-2:color-mix(in srgb, var(--olive) 80%, var(--calcaire)); /* 5,17:1 */
-  --trait:color-mix(in srgb, var(--olive) 22%, var(--calcaire));
-  --teinte:color-mix(in srgb, var(--olive) 8%, var(--calcaire));
-  --action:var(--terracotta);                    /* aplats et pictos, non-texte */
-  --action-encre:#A75131;    /* terracotta assombri : petit texte, 4,74:1 */
-  /* Le même terracotta assombri, mais en APLAT sous du blanc : 5,43:1, donc
-     au-dessus du seuil du texte courant (4,5:1) là où --action n'atteint que
-     4,21:1. Défini hors du bloc sombre, comme --action : un aplat de marque ne
-     bascule pas avec le thème. Ne pas le remplacer par var(--action-encre),
-     qui vaut #D0795B en thème sombre — blanc dessus n'y ferait que 3,20:1. */
-  --action-fonce:#A75131;
-  --sur-action:#FFF;
-  --signal:var(--chartreuse); --sur-signal:var(--olive-nuit);
-  --alerte:var(--tuile);
-  /* Mouvement — mene_tokens.dart:90-97 */
-  --rapide:150ms; --pose:200ms; --base:250ms;
+  /* Garrigue.kt */
+  --calcaire:#F4EFE3; --calcaire-clair:#FBF8F0;
+  --olive:#3C4520; --olive-nuit:#252B12;
+  --terracotta:#C75B39; --chartreuse:#CDF564;
+  --fond-sombre:#171B0E;
+  /* MeneTokens.kt : couche caméra */
+  --scrim:20 22 12; --ivoire:#E9D9B0; --equipe-1:#7FB4E8; --equipe-2:#E8A13D;
+  /* Rôles, thème clair */
+  --fond:var(--calcaire);
+  --encre:var(--olive);
+  --encre-2:#5F6747;                 /* texteSecondaire, 5,2:1 */
+  --trait:color-mix(in srgb,var(--olive) 22%,var(--calcaire));
+  --teinte:color-mix(in srgb,var(--olive) 8%,var(--calcaire));
+  --lien:#A75131;                    /* terracotta assombri : 4,74:1 en petit texte */
+  /* Cartes d'équipe, relevées sur l'écran de partie */
+  --azur:#D0DDE4; --ocre:#F0D8B0;
+  /* Mouvement */
   --courbe:cubic-bezier(.215,.61,.355,1);
+  --courbe-pop:cubic-bezier(.175,.885,.32,1.275);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --fond:var(--fond-sombre); --surface:var(--surface-sombre);
-    --encre:var(--calcaire);                  /* 15,26:1 */
-    --encre-2:var(--olive-clair);             /* 7,87:1 sur fond, 7,14:1 sur surface */
-    --trait:color-mix(in srgb, var(--calcaire) 18%, var(--fond-sombre));
-    --teinte:color-mix(in srgb, var(--calcaire) 6%, var(--fond-sombre));
-    --action-encre:#D0795B;  /* terracotta éclairci : 5,48:1 fond, 4,97:1 surface */
+    --fond:var(--fond-sombre);
+    --encre:var(--calcaire);
+    --encre-2:#B2AFA3;
+    --trait:color-mix(in srgb,var(--calcaire) 18%,var(--fond-sombre));
+    --teinte:color-mix(in srgb,var(--calcaire) 7%,var(--fond-sombre));
+    --lien:#E08262;
+    --azur:#36484F; --ocre:#56431B;
   }
 }
 
+/* --- Base --------------------------------------------------------------- */
+
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--fond);color:var(--encre);
-  font:400 1rem/1.6 Outfit,system-ui,-apple-system,sans-serif}
+  font:400 1.0625rem/1.55 Outfit,system-ui,-apple-system,sans-serif}
 img,svg{max-width:100%}
-/* Les liens en pleine ligne portent la teinte assombrie ET un soulignement :
-   le terracotta pur ne fait que 3,67:1 sur calcaire, insuffisant pour du texte. */
-a{color:var(--action-encre);text-decoration-thickness:1px;text-underline-offset:2px}
-:focus-visible{outline:2px solid var(--action-encre);outline-offset:3px;border-radius:4px}
+img{display:block;height:auto}
+h1,h2,h3{font-weight:700;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1.875rem,3.6vw,3rem);line-height:1.06;letter-spacing:-.02em}
+h3{font-size:1.125rem;line-height:1.3}
+p{margin:0;text-wrap:pretty}
+a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--lien);outline-offset:3px;border-radius:4px}
 
-/* Gouttière canonique de l'app : 24 px.
-   PIÈGE : toute classe posée SUR .enveloppe et déclarée PLUS BAS dans ce
-   fichier avec la forme courte « padding: X 0 » remet cette gouttière à zéro —
-   la forme courte écrit les quatre côtés, pas seulement le vertical, et le
-   contenu vient coller aux bords de l'écran. C'est arrivé aux cinq classes
-   compagnes (.barre, .accroche-bloc, .section, .legal, body>.pied) d'un coup.
-   Règle : une classe qui se combine à .enveloppe règle son rythme vertical
-   avec padding-block, jamais avec padding. */
-.enveloppe{max-width:64rem;margin:0 auto;padding-inline:1.5rem}
-.section{padding-block:4rem}
-.section+.section{border-top:1px solid var(--trait)}
+/* PIÈGE : une classe posée SUR .enveloppe règle son rythme vertical avec
+   padding-block, jamais avec la forme courte « padding », qui remettrait la
+   gouttière à zéro. */
+.enveloppe{max-width:78rem;margin-inline:auto;padding-inline:1.5rem}
+@media (min-width:64rem){.enveloppe{padding-inline:3rem}}
 
-/* Wordmark — mene_wordmark.dart:4-29. Interlettrage 3/16 em en petit,
-   2/56 em en grand. Le point final n'a aucun traitement particulier. */
+.lecteur{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.discret{font-size:.875rem;color:var(--encre-2)}
+.accroche{font-size:clamp(1.0625rem,1.6vw,1.25rem);color:var(--encre-2);max-width:36rem}
+
+/* Le nom, comme dans l'app : bas de casse, graisse 200, point final compris. */
 .wordmark{font-weight:200;letter-spacing:.1875em;line-height:1}
-.wordmark--grand{font-size:clamp(2.75rem,10vw,3.5rem);letter-spacing:.0357em}
-.wordmark--lien{font-size:1.25rem;text-decoration:none;color:var(--encre)}
+.wordmark--lien{font-size:1.375rem;text-decoration:none;color:var(--encre)}
 
-/* Titres */
-h1{font-size:clamp(2rem,7vw,3rem);font-weight:700;line-height:1.1;letter-spacing:-.01em;margin:0 0 1rem}
-h2{font-size:clamp(1.5rem,4vw,2rem);font-weight:700;line-height:1.2;margin:0 0 1rem}
-h3{font-size:1.125rem;font-weight:700;line-height:1.3;margin:0 0 .5rem}
-.accroche{font-size:clamp(1.0625rem,2.4vw,1.25rem);font-weight:400;color:var(--encre-2);max-width:38rem}
-.capitale{font-size:.75rem;font-weight:700;letter-spacing:.125em;text-transform:uppercase;color:var(--action-encre)}
-.discret{font-size:.8125rem;color:var(--encre-2)}
+/* Bouton : pilule pleine. Le libellé reste à 20 px en graisse 800, ce qui en
+   fait un « texte large » : blanc sur terracotta y tient (4,2:1 pour 3:1). */
+.bouton{display:inline-flex;align-items:center;justify-content:center;
+  min-height:3.25rem;padding:.25rem 1.75rem;border:0;border-radius:999px;
+  background:var(--terracotta);color:#FFF;font:800 1.25rem/1.1 Outfit,sans-serif;
+  text-align:center;text-decoration:none;cursor:pointer;
+  transition:transform .15s var(--courbe)}
+.bouton:active{transform:scale(.97)}
+.bouton--creux{background:none;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre-2);font-weight:700}
 
-/* Chiffres — MeneTokens.styleDistance : w800 + chiffres tabulaires.
-   font-feature-settings est redondant avec font-variant-numeric (les deux
-   demandent la fonctionnalité OpenType tnum) mais posé en renfort : support
-   navigateur solide pour font-variant-numeric en général, mais pas de
-   confirmation trouvée spécifique au texte SVG, et c'est la voie
-   historiquement la plus fiable en SVG. Les deux cohabitent sans conflit. */
-.chiffre{font-weight:800;font-variant-numeric:tabular-nums;
-  font-feature-settings:"tnum"}
+/* --- 1. La caméra : l'app, en vrai et jouable ----------------------------
+   Une seule scène 2:3 (2560 × 3840) sert à toutes les largeurs. --l est sa
+   largeur, --gauche et --haut son coin, communs à l'image, aux tracés et aux
+   boutons des boules ; --cy est la
+   hauteur à laquelle tombe le centre du jeu (66,75 % ; 47 % de la scène).
+   Les images n'en couvrent que la partie utile (voir tools/visuels/). */
 
-/* Boutons — theme.dart:60-90 : pilule, 52 px, Outfit 800.
-   Le libellé passe de 16 à 20 px : blanc sur terracotta ne fait que 4,21:1, en
-   dessous du seuil AA du texte courant (4,5:1). À 20 px en graisse 800, c'est du
-   « texte large » au sens WCAG, dont le seuil est 3:1 — et la couleur d'action
-   reste un token d'identité qu'on ne retouche pas. */
-.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
-  min-height:52px;padding:0 1.5rem;border-radius:999px;border:0;
-  background:var(--action);color:var(--sur-action);
-  font:800 1.25rem/1 Outfit,sans-serif;text-decoration:none;
-  transition:transform var(--rapide) var(--courbe)}
-.bouton:active{transform:scale(.96)}
-.bouton--creux{background:transparent;color:var(--encre);
-  border:1.5px solid var(--encre-2);font-weight:700}
-.bouton[aria-disabled=true]{background:transparent;color:var(--encre-2);
-  border:1.5px dashed var(--trait);cursor:default}
+.camera{position:relative;isolation:isolate;overflow:hidden;
+  display:grid;grid-template-rows:auto auto 1fr;
+  min-height:100svh;background:#3A322B;color:#FFF}
+.camera a{color:#FFF}
+.camera :focus-visible{outline-color:var(--chartreuse)}
 
-/* Cartes — rayon 16, aplat teinté, aucun ombrage */
-.carte{background:var(--teinte);border:1px solid var(--trait);border-radius:16px;padding:1.5rem}
-.grille{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.barre{display:flex;align-items:center;gap:1.5rem;width:100%;padding-block:1.25rem}
+.barre .wordmark{margin-right:auto;font-size:1.5rem;text-decoration:none}
+.barre a:not(.wordmark){font-weight:500;padding-block:.5rem}
 
-/* Pictos Lucide : trait 2, currentColor */
-.oeil{width:1.5rem;height:1.5rem;stroke:currentColor;stroke-width:2;fill:none;
-  stroke-linecap:round;stroke-linejoin:round;flex:none}
-.oeil--action{color:var(--action)}
+.camera__texte{width:100%;padding-block:1rem 0}
+.camera h1{font-size:clamp(3.25rem,min(8vw,12.5svh),7rem);line-height:.94;letter-spacing:-.035em;text-wrap:initial}
+.camera h1 span{display:block}
+.camera__texte p{max-width:27rem;margin-top:1.25rem;font-size:1.125rem;line-height:1.45}
+.camera__texte .bouton{margin-top:1.5rem}
 
-/* Pages légales — texte long (.legal), encart de résumé (.resume) et pied de
-   page commun (.pied). Partagé entre la politique FR et son pendant EN (T5). */
-.legal{max-width:40rem;margin:0 auto;padding-block:2.5rem 5rem}
-.legal h2{font-size:1.125rem;margin:2.5rem 0 .75rem;padding-top:1.25rem;border-top:1px solid var(--trait)}
+.mesure{position:relative;align-self:end;min-width:0;margin:0;padding:66vw 0 0;
+  --l:210vw;--cy:33vw;--gauche:calc(50% - var(--l)*.67);--haut:calc(var(--cy) - var(--l)*.705);
+  --trait-ar:6.4;--e:1.36}
+.scene{position:absolute;width:var(--l);aspect-ratio:2/3;left:var(--gauche);top:var(--haut)}
+/* Texte long ou agrandi : l'image peut finir sous le haut de l'écran, son bord se fond. */
+.scene--sol{z-index:-2;-webkit-mask-image:linear-gradient(transparent,#000 8rem);mask-image:linear-gradient(transparent,#000 8rem)}
+.scene--sol img{position:absolute;top:0;left:34%;width:66%;max-width:none;height:100%}
+.voile{position:absolute;z-index:-1;inset:-100vh 0 0;pointer-events:none;
+  background:linear-gradient(180deg,rgb(var(--scrim)/.86) 0,rgb(var(--scrim)/.72) calc(100vh - 3rem),rgb(var(--scrim)/0) calc(100vh + 16vw))}
+.scene--ar{pointer-events:none;max-width:none;overflow:visible;
+  filter:drop-shadow(0 0 .2rem rgb(var(--scrim)/.55))}
+
+/* Chaque boule porte quatre boutons radio empilés, un par état : équipe devinée,
+   équipe 1, équipe 2, sans équipe. */
+.boule{position:absolute;z-index:1;width:calc(var(--l)*.082);aspect-ratio:1;margin:0;
+  left:calc(var(--gauche) + var(--l)*var(--x));top:calc(var(--haut) + var(--l)*1.5*var(--y));
+  translate:-50% -50%;border-radius:50%;-webkit-appearance:none;appearance:none;cursor:pointer;
+  transition:background-color .15s}
+@media (hover:hover){.boule:hover{background:rgb(205 245 100/.18)}}
+.boule:focus-visible{border-radius:50%;outline-offset:0}
+
+/* Un toucher passe à l'état suivant, dans le cycle de l'app : devinée → l'autre
+   équipe, puis 1 → 2 → sans équipe → 1. Le suivant est donc celui du dessus. */
+.boule.e1{z-index:2}
+#b1-q:checked~#b1-e2,#b2-q:checked~#b2-e2,.boule.e1:checked+.e2,.boule.e2:checked+.sans{z-index:3}
+
+/* Tracés : géométrie de PeintureCouche.kt. L'anneau d'une boule prend la
+   couleur de son équipe ; pointillé et « ? » tant que l'app la devine. */
+.scene--ar g,.scene--ar path{transform-box:view-box;transform-origin:0 0}
+.naissante,.fantome,.filet{fill:none;stroke:var(--chartreuse);stroke-width:var(--trait-ar)}
+.naissante{stroke-width:calc(var(--trait-ar)*.7);stroke-dasharray:1;opacity:0}
+.fantome{stroke:var(--equipe,var(--chartreuse));stroke-width:calc(var(--trait-ar)*1.3);stroke-dasharray:1 1;transition:stroke .2s}
+.filet{stroke-linecap:round;stroke-dasharray:1}
+.point{transform:translate(var(--x),var(--y))}
+.point>g{transform:scale(var(--e))}
+.point>.devinee{transform:translate(63px,-63px) scale(var(--e))}
+.devinee circle{fill:var(--equipe)}
+.point .devinee text{font-size:34px;fill:var(--olive-nuit)}
+.numero circle{fill:rgb(var(--scrim)/.86)}
+.point text{font:800 36px Outfit,sans-serif;fill:#FFF;text-anchor:middle}
+.valeur rect{fill:var(--pastille,rgb(var(--scrim)/.78));stroke:var(--pastille-bord,rgb(205 245 100/.4));stroke-width:2}
+.valeur text{font-size:31px;font-feature-settings:"tnum";fill:var(--pastille-texte,#FFF)}
+
+/* Le volet : verdict, score de la mène et classement. Toutes les phrases du
+   score occupent la même case, pour que rien ne bouge sous le doigt. */
+.volet{position:relative;z-index:4;padding:1.25rem;border-radius:1.5rem 1.5rem 0 0;text-align:center;
+  background:rgb(var(--scrim)/.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.volet__titre{display:grid;font-size:1.25rem;font-weight:700;line-height:1.25}
+.volet__titre>span{grid-area:1/1}
+.consigne{visibility:hidden}
+.volet__score{display:grid;place-items:center;margin-top:.375rem;font-weight:800;line-height:1.3;color:var(--score,var(--equipe-1))}
+.volet__score>span{grid-area:1/1;visibility:hidden}
+.volet__score .s0{visibility:var(--attribuer,visible);font-weight:400;font-size:.875rem;color:rgb(255 255 255/.8)}
+.volet__aide{visibility:var(--compte,hidden);margin-top:.125rem;font-size:.8125rem;line-height:1.35;text-wrap:balance;color:rgb(255 255 255/.8)}
+.podium{list-style:none;margin:.75rem 0 0;padding:0;text-align:left}
+.podium li{display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding:.25rem .875rem;border-radius:.875rem;font-weight:700;background:var(--ligne,none)}
+.puce{display:grid;place-items:center;width:1.25rem;height:1.25rem;margin-left:auto;border-radius:50%;
+  background:var(--puce,var(--equipe));color:var(--olive-nuit);font-style:normal;font-weight:800;font-size:.875rem;line-height:1;transition:background-color .2s,scale .2s}
+.podium b{font-weight:800;font-variant-numeric:tabular-nums;font-feature-settings:"tnum";color:var(--ligne-valeur,inherit)}
+.trophee{width:1.625rem;height:1.625rem;padding:.3rem;border-radius:50%;flex:none;opacity:var(--trophee,0);
+  background:var(--chartreuse);stroke:var(--olive-nuit);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* La boule 2, la plus proche, tient le point quelles que soient les équipes. */
+.tete{--pastille:var(--chartreuse);--pastille-bord:var(--chartreuse);--pastille-texte:var(--olive-nuit);
+  --ligne:rgb(205 245 100/.2);--ligne-valeur:var(--chartreuse);--trophee:1}
+
+/* L'app devine : boules 1 et 2 dans l'équipe 1, boule 3 dans l'équipe 2. */
+.de1,.de2{--equipe:var(--equipe-1)}
+.de3{--equipe:var(--equipe-2)}
+#b1-e1:checked~* .de1,#b2-e1:checked~* .de2,#b3-e1:checked~* .de3{--equipe:var(--equipe-1)}
+#b1-e2:checked~* .de1,#b2-e2:checked~* .de2,#b3-e2:checked~* .de3{--equipe:var(--equipe-2)}
+#b1-sans:checked~* .de1,#b2-sans:checked~* .de2,#b3-sans:checked~* .de3{
+  --equipe:var(--chartreuse);--puce:none;--puce-bord:inset 0 0 0 2px rgb(255 255 255/.45)}
+
+/* Une boule touchée n'est plus devinée : anneau plein, petit point, sans « ? ». */
+#b1-q:not(:checked)~* .de1 .devinee,#b2-q:not(:checked)~* .de2 .devinee,#b3-q:not(:checked)~* .de3 .devinee,
+#b1-q:not(:checked)~#b2-q:not(:checked)~#b3-q:not(:checked)~.volet .volet__aide{visibility:hidden}
+#b1-q:not(:checked)~* .de1 .fantome,#b2-q:not(:checked)~* .de2 .fantome,#b3-q:not(:checked)~* .de3 .fantome{stroke-dasharray:none}
+#b1-q:not(:checked)~* .de1 .puce,#b2-q:not(:checked)~* .de2 .puce,#b3-q:not(:checked)~* .de3 .puce{scale:.6;box-shadow:var(--puce-bord,none)}
+
+/* Le score, règle de Score.kt : l'équipe de la boule la plus proche marque un
+   point par boule placée avant la première boule adverse (ordre 2, 1, 3).
+   Sinon rien à compter, et l'app demande d'attribuer les équipes. .sEP est la
+   phrase « l'équipe E marque P points ». */
+#b2-e2:checked~.volet{--score:var(--equipe-2)}
+#b1-e2:checked~:is(#b2-q,#b2-e1):checked~.volet .s11,
+:is(#b1-q,#b1-e1):checked~:is(#b2-q,#b2-e1):checked~:is(#b3-q,#b3-e2):checked~.volet .s12,
+:is(#b1-q,#b1-e1):checked~#b2-e2:checked~.volet .s21,
+#b1-e2:checked~#b2-e2:checked~#b3-e1:checked~.volet .s22{visibility:visible}
+#b1-e2:checked~:is(#b2-q,#b2-e1):checked~.volet,
+:is(#b1-q,#b1-e1):checked~:is(#b2-q,#b2-e1):checked~:is(#b3-q,#b3-e2):checked~.volet,
+:is(#b1-q,#b1-e1):checked~#b2-e2:checked~.volet,
+#b1-e2:checked~#b2-e2:checked~#b3-e1:checked~.volet{--attribuer:hidden;--compte:visible}
+
+/* Le seul mouvement que la page lance d'elle-même : la détection. Les arcs se
+   ferment, les repères se posent, le verdict remplace la consigne, puis les
+   anneaux prennent la couleur des équipes et le score tombe. */
+@keyframes arc{from{opacity:.8;stroke-dashoffset:1}85%{opacity:.8;stroke-dashoffset:0}to{opacity:0;stroke-dashoffset:0}}
+@keyframes pose{from{opacity:0}}
+@keyframes grossit{from{opacity:0;transform:scale(calc(var(--e)*1.5))}}
+@keyframes teinte{from{stroke:var(--chartreuse)}}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes cadre{from,to{visibility:visible}}
+.naissante{animation:arc .9s linear var(--d) backwards}
+.fantome{animation:pose .2s calc(var(--d) + .8s) backwards,teinte .3s 2.7s backwards}
+.point>g{animation:grossit .35s var(--courbe-pop) calc(var(--d) + 1s) backwards}
+.filet{animation:trace .35s var(--courbe) calc(var(--d) + 1s) backwards}
+.consigne{animation:cadre 1.9s}
+.verdict,.podium li{animation:pose .25s 1.9s backwards}
+.podium li:nth-child(2){animation-delay:2.05s}
+.podium li:nth-child(3){animation-delay:2.2s}
+.point>.devinee,.puce,.volet__score,.volet__aide{animation:pose .3s 2.7s backwards}
+.jack{--d:.3s}.boule1,.de1{--d:.4s}.boule3,.de3{--d:.55s}.boule2,.de2{--d:.7s}
+
+/* Fenêtre large ET couchée : le volet passe à gauche, sous le texte. Une
+   fenêtre haute garde la disposition du téléphone, sinon la boule 1 finit
+   sous le volet. Même condition dans les <source> du HTML. */
+@media (min-width:56rem) and (min-aspect-ratio:6/5){
+  .camera{--colonne:clamp(21rem,28vw,25.5rem);min-height:min(100svh,68rem);padding-bottom:clamp(1.5rem,4svh,3rem);--marge:max(3rem,(100vw - 78rem)/2 + 3rem)}
+  .camera__texte{padding-top:clamp(.5rem,3svh,2.5rem)}
+  .camera__texte p{max-width:var(--colonne)}
+  .mesure{position:static;width:var(--colonne);margin:2rem 0 0 var(--marge);padding:0;
+    --l:max(106vw,152svh);--cy:min(50%,var(--l)*.325);--gauche:calc(100% + 5vw - var(--l));--trait-ar:4.2;--e:1}
+  .scene--sol img{top:25%;left:0;width:100%;height:50%}
+  .voile{inset:0;background:linear-gradient(180deg,rgb(var(--scrim)/.72) 0,rgb(var(--scrim)/.5) 4.5rem,rgb(var(--scrim)/0) 9rem),linear-gradient(90deg,rgb(var(--scrim)/.84) 0,rgb(var(--scrim)/.62) 30%,rgb(var(--scrim)/0) 56%)}
+  .volet{border-radius:1.5rem}
+}
+
+/* --- 2 et 5. Une capture de la caméra et son texte : équipes, mesure manuelle */
+
+.sombre{background:var(--fond-sombre);color:var(--calcaire);--encre-2:#B2AFA3}
+.capture{display:grid;gap:2.5rem;padding-block:5rem}
+.capture__texte{display:grid;gap:1.25rem;align-content:center}
+.ecran{width:100%;border-radius:1.75rem;aspect-ratio:760/1648}
+.capture .ecran{max-width:20rem;box-shadow:0 0 0 1px rgb(244 239 227/.14)}
+.capture--gauche .ecran{order:1}
+@media (min-width:44rem){
+  .capture{grid-template-columns:1fr 18rem;gap:3.5rem}
+  .capture--gauche{grid-template-columns:18rem 1fr}
+  .capture--gauche .ecran{order:0}
+}
+@media (min-width:56rem){
+  .capture{grid-template-columns:1fr 20rem;padding-block:7rem}
+  .capture--gauche{grid-template-columns:20rem 1fr;gap:5.5rem}
+}
+
+/* --- 3. La partie : un écran par équipe, sur sa couleur ------------------- */
+
+.partie{background:var(--azur)}
+.partie p{color:var(--encre)}
+.partie__tete{display:grid;gap:1.25rem;padding-block:5rem 0}
+.partie__ecrans{list-style:none;margin:0;padding:0}
+.partie__ecrans li{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,8fr);align-items:center;gap:1.25rem;padding:2.5rem 1.5rem 3.5rem}
+.partie__ecrans li:last-child{padding-top:3.5rem;background:var(--ocre)}
+.partie__ecrans .ecran{border-radius:clamp(1rem,3vw,1.75rem)}
+.partie__ecrans div{display:grid;gap:.5rem}
+@media (min-width:44rem){.partie__ecrans li{grid-template-columns:17rem minmax(0,18rem);gap:2.25rem}}
+@media (min-width:56rem){
+  .partie{background:linear-gradient(90deg,var(--azur) 50%,var(--ocre) 50%)}
+  .partie__tete{grid-template-columns:1fr 1fr;gap:0;padding-block:7rem 0}
+  .partie__tete h2{padding-right:2.5rem}
+  .partie__tete div{padding-left:2.5rem}
+  .partie__ecrans{display:grid;grid-template-columns:1fr 1fr;max-width:78rem;margin-inline:auto}
+  .partie__ecrans li{grid-template-columns:minmax(0,17rem) minmax(0,1fr);padding:3.5rem 2.5rem 7rem 3rem}
+  .partie__ecrans li:last-child{padding:3.5rem 3rem 7rem 2.5rem;background:none}
+}
+
+/* --- 4, 6 et 7. Photo, offre, téléphone --------------------------------------- */
+
+.bloc{padding-block:5rem}
+.bloc+.bloc{border-top:1px solid var(--trait)}
+.photo{display:grid;gap:2.5rem;align-items:center}
+.photo img{width:100%;max-width:28rem;border-radius:.5rem}
+.photo__texte{display:grid;gap:1.25rem}
+.offre{display:grid;gap:2.5rem;align-items:start}
+.offre__texte{display:grid;gap:1.25rem}
+.offre table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.35}
+.offre th,.offre td{padding:.9rem .5rem;text-align:center;vertical-align:middle;border-top:1px solid var(--trait)}
+.offre thead :is(th,td){border-top:0;font-weight:700;vertical-align:bottom}
+.offre tbody th{padding-left:0;text-align:left;font-weight:400}
+.offre td{width:24%;font-weight:700}
+.offre .non{color:var(--encre-2);font-weight:400}
+.coche{width:1.375rem;height:1.375rem;stroke:var(--lien);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+.duo{display:grid;gap:3.5rem}
+.duo>div{display:grid;gap:1.25rem;align-content:start;justify-items:start}
+.duo h2{font-size:clamp(1.625rem,2.6vw,2.125rem)}
+.duo p{max-width:34rem}
+@media (min-width:56rem){
+  .bloc{padding-block:7rem}
+  .photo{grid-template-columns:28rem 1fr;gap:5.5rem}
+  .offre{grid-template-columns:5fr 7fr;gap:5.5rem}
+  .duo{grid-template-columns:1fr 1fr;gap:5.5rem}
+}
+
+/* --- 8. Le test fermé, puis le pied --------------------------------------- */
+
+.test{background:var(--olive);color:var(--calcaire)}
+.test__corps{display:grid;gap:1.5rem;justify-items:start;padding-block:5rem}
+.test h2{font-size:clamp(2.25rem,5.4vw,4.25rem)}
+.test p{max-width:36rem;font-size:1.125rem}
+.test a:not(.bouton){color:inherit}
+.test :focus-visible{outline-color:var(--chartreuse)}
+@media (min-width:56rem){.test__corps{padding-block:7rem}}
+
+.pied{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-block:2.5rem 3rem}
+.pied a{color:inherit}
+.pied__credits{flex-basis:100%;max-width:60rem}
+
+/* --- Pages légales et 404 -------------------------------------------------- */
+
+.legal{max-width:44rem;padding-block:2.5rem 4rem}
+.legal p,.legal ul{margin-block:1rem}
+.legal h1{margin-block:2.5rem .5rem}
+.legal h2{margin:2.75rem 0 .75rem;font-size:1.375rem;line-height:1.25;letter-spacing:-.01em}
 .legal ul{padding-left:1.25rem}
-.legal li{margin:.3rem 0}
-.resume{background:var(--teinte);border-left:3px solid var(--action);
-  border-radius:12px;padding:1rem 1.125rem;margin:1.5rem 0}
+.legal li{margin:.35rem 0}
+.legal .pied{margin-top:3.5rem;padding-block:1.5rem 0;border-top:1px solid var(--trait)}
+.resume{margin-block:1.75rem;padding:1.125rem 1.375rem;border-radius:1rem;background:var(--teinte)}
 .resume p{margin:0}
-.pied{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--trait);
-  display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;align-items:baseline}
 
-/* Vitrine (T7) — accroche et sections de la page d'accueil FR/EN.
-   Styles partagés au niveau des pages : montés ici plutôt que dans un
-   <style> local, par décision du partenaire humain (écart au plan T7). */
-.barre{display:flex;align-items:baseline;justify-content:space-between;
-  padding-block:1.5rem;gap:1rem}
-.barre .wordmark{font-size:1.375rem;color:var(--encre);text-decoration:none}
-.accroche-bloc{display:grid;gap:3rem;align-items:center;padding-block:2rem 4rem;
-  grid-template-columns:1fr}
-@media (min-width:56rem){.accroche-bloc{grid-template-columns:1.1fr .9fr}}
-.magasins{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 .75rem}
-.etapes{counter-reset:etape}
-.etape{display:flex;gap:1rem;align-items:flex-start;padding:1.25rem 0}
-.etape+.etape{border-top:1px solid var(--trait)}
-.etape .oeil{color:var(--action);margin-top:.2rem}
-.duo{display:grid;gap:1rem;grid-template-columns:1fr}
-@media (min-width:44rem){.duo{grid-template-columns:1fr 1fr}}
-.liste{list-style:none;padding:0;margin:1rem 0 0}
-.liste li{display:flex;gap:.625rem;align-items:flex-start;margin:.625rem 0}
-.liste .oeil{width:1.125rem;height:1.125rem;margin-top:.3rem;color:var(--action)}
-.maquette{display:flex;justify-content:center}
-/* Dans l'accroche, la maquette est une cellule de grille et c'est le gap de
-   .accroche-bloc qui l'écarte du texte. En section, elle suit un bloc de cartes
-   sans rien entre les deux : figure porte margin:0 (posé par figure.tel) et se
-   retrouve collée au bord de la carte du dessus. */
-.section>.maquette{margin-top:2.5rem}
-
-/* Maquettes d'écran (T8) — reconstitutions, pas des captures : aucune
-   capture n'existe (l'émulateur ne rend pas l'AR, l'écran de mesure demande
-   un téléphone avec de vraies boules). Format 9:16 comme les captures Play,
-   pour que le remplacement soit un échange de fichier. Valeurs reprises de
-   ar_overlay.dart, ar_control_sheet.dart et home_screen.dart. Montées ici
-   plutôt que dans un <style> local, même écart au plan qu'en T7. */
-figure.tel{margin:0;display:flex;flex-direction:column;align-items:center;gap:.625rem}
-.tel__ecran{position:relative;width:min(17.5rem,80vw);aspect-ratio:9/16;
-  border-radius:28px;overflow:hidden;border:1px solid var(--trait);
-  background:var(--fond)}
-.reconstitution{font-size:.6875rem;letter-spacing:.08em;text-transform:uppercase;
-  color:var(--encre-2)}
-.tel__ecran>svg.sol{position:absolute;inset:0;width:100%;height:100%}
-/* Volet — rayon haut 24, scrim 0.80, flou 12, poignée 36x4 à 25 % */
-.volet{position:absolute;left:0;right:0;bottom:0;padding:8px 16px 12px;
-  border-radius:24px 24px 0 0;background:var(--scrim);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
-  color:var(--sur-scrim)}
-.volet__poignee{width:36px;height:4px;border-radius:2px;margin:0 auto 8px;
-  background:rgb(255 255 255 / .25)}
-.volet__consigne{font-size:13px;font-weight:500;text-align:center;margin:0 0 10px}
-.podium{list-style:none;margin:0;padding:0}
-.rang{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;
-  border-radius:12px;font-size:13px}
-.rang--un{background:rgb(205 245 100 / .14)}
-.rang__jeton{width:24px;height:24px;border-radius:999px;display:grid;place-items:center;
-  font-size:13px;font-weight:800;background:rgb(255 255 255 / .18)}
-.rang--un .rang__jeton{background:var(--signal);color:var(--sur-signal)}
-.rang__val{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
-/* Accueil — proportions 3/2/2/3 de home_screen.dart, gouttière 24 */
-.accueil{position:absolute;inset:0;display:flex;flex-direction:column;
-  padding:24px;text-align:center}
-.accueil__haut{flex:3;display:flex;align-items:flex-start;justify-content:flex-end}
-.accueil__milieu{flex:2}
-.accueil__bas{flex:3;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
-.accueil .bouton{min-height:44px;font-size:.875rem;width:100%}
-/* La maquette réduit le libellé à 14 px pour rester à l'échelle de l'écran :
-   ce n'est donc plus du « texte large » au sens WCAG (≥ 18,66 px en gras) et le
-   seuil remonte de 3:1 à 4,5:1 — blanc sur terracotta (4,21:1) n'y suffit plus,
-   exactement la panne que le passage des boutons à 20 px avait écartée. On
-   garde la taille, qui EST la proportion, et on assombrit l'aplat :
-   blanc sur #A75131 = 5,43:1. Le :not() est nécessaire — .accueil .bouton
-   (0,2,0) l'emporterait sur .bouton--creux (0,1,0) et remplirait le bouton
-   creux « Parties », dont le libellé tient déjà son contraste (--encre). */
-.accueil .bouton:not(.bouton--creux){background:var(--action-fonce)}
-/* Compléments accueil — remplacent les style= en ligne du brief T8 (aucun
-   style= toléré) ; nommés dans l'esprit du BEM déjà en place ci-dessus. */
-.wordmark--maquette{font-size:2.25rem;letter-spacing:.0357em;margin:0}
-.accueil__slogan{margin:.5rem 0 0;font-size:.875rem;font-weight:500;color:var(--encre-2)}
-.accueil__illustration{flex:2;display:grid;place-items:center}
-.accueil__silhouette{width:70%}
-.accueil__info{width:1.25rem;height:1.25rem;color:var(--encre-2)}
-
-/* Collision avec .pied ci-dessus (posé par T3 pour les pages légales, où le
-   pied est imbriqué dans <main class="legal"> et hérite de son
-   padding-bottom). Sur la vitrine, <footer class="enveloppe pied"> est un
-   enfant direct de <body> : le sélecteur body>.pied cible ce seul contexte
-   (spécificité 0,1,1 > 0,1,0, donc il l'emporte sans toucher .pied de base)
-   et laisse les deux politiques déjà publiées inchangées. */
-body>.pied{margin-top:0;padding-block:3rem;gap:.75rem 2rem}
-body>.pied a{color:var(--encre-2)}
-
-/* L'app respecte disableAnimationsOf sans exception. */
+/* L'app respecte la réduction d'animations sans exception, le site aussi. */
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;
-    animation-iteration-count:1!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }

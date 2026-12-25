@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mène — augmented-reality pétanque measuring</title>
-<meta name="description" content="Which boule holds the point? Mène measures boule-to-jack distances in augmented reality, edge to edge, in centimetres. No data collected.">
-<meta name="theme-color" content="#F4EFE3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#171B0E" media="(prefers-color-scheme: dark)">
+<title>Mène, augmented-reality measuring for pétanque</title>
+<meta name="description" content="Which boule holds the point? Mène measures distances in augmented reality, recognises the teams and counts the points for the end. On Android, in closed testing.">
+<meta name="theme-color" content="#171B0E">
 <link rel="stylesheet" href="../assets/mene.css">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -14,273 +13,196 @@
 <link rel="alternate" hreflang="en" href="https://nansmm.github.io/mene-app/en/">
 <link rel="alternate" hreflang="x-default" href="https://nansmm.github.io/mene-app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mène — augmented-reality pétanque measuring">
-<meta property="og:description" content="Which boule holds the point? Measure in augmented reality, in centimetres.">
+<meta property="og:title" content="Mène, augmented-reality measuring for pétanque">
+<meta property="og:description" content="Frame the pitch: Mène finds the boules, recognises the teams and tells you who holds the point.">
 <meta property="og:url" content="https://nansmm.github.io/mene-app/en/">
-<meta property="og:image" content="https://nansmm.github.io/mene-app/assets/partage-1200x630.png">
+<meta property="og:image" content="https://nansmm.github.io/mene-app/assets/partage-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
-<header class="enveloppe barre">
-  <a class="wordmark" href="./">mène.</a>
-  <nav><a href="../" hreflang="fr" lang="fr">Français</a></nav>
-</header>
+<!-- 1. Automatic detection, playable -->
+<div class="camera">
+  <header class="enveloppe barre">
+    <a class="wordmark" href="./">mène.</a>
+    <a href="../" hreflang="fr" lang="fr">Français</a>
+  </header>
+
+  <div class="enveloppe camera__texte">
+    <h1><span>Who holds</span> <span>the point?</span></h1>
+    <p>Frame the pitch: Mène finds the boules by itself and measures edge to edge. It also recognises the teams and counts the points. On Android, in closed testing.</p>
+    <a class="bouton" href="#test">Test the app</a>
+  </div>
+
+  <!-- No JavaScript: four radio buttons per boule (guessed team, 1, 2, none), and CSS works out the colours and the score. -->
+  <div class="mesure" role="group" aria-label="Demo: three measured boules, split between two teams">
+    <input class="boule q" type="radio" name="b1" id="b1-q" checked autocomplete="off" style="--x:0.4699;--y:0.5375" aria-label="Boule 1, 21.7 cm from the jack: team 1, guessed">
+    <input class="boule e1" type="radio" name="b1" id="b1-e1" autocomplete="off" style="--x:0.4699;--y:0.5375" aria-label="Boule 1, 21.7 cm from the jack: team 1">
+    <input class="boule e2" type="radio" name="b1" id="b1-e2" autocomplete="off" style="--x:0.4699;--y:0.5375" aria-label="Boule 1, 21.7 cm from the jack: team 2">
+    <input class="boule sans" type="radio" name="b1" id="b1-sans" autocomplete="off" style="--x:0.4699;--y:0.5375" aria-label="Boule 1, 21.7 cm from the jack: no team">
+    <input class="boule q" type="radio" name="b2" id="b2-q" checked autocomplete="off" style="--x:0.7535;--y:0.5427" aria-label="Boule 2, 12.4 cm from the jack: team 1, guessed">
+    <input class="boule e1" type="radio" name="b2" id="b2-e1" autocomplete="off" style="--x:0.7535;--y:0.5427" aria-label="Boule 2, 12.4 cm from the jack: team 1">
+    <input class="boule e2" type="radio" name="b2" id="b2-e2" autocomplete="off" style="--x:0.7535;--y:0.5427" aria-label="Boule 2, 12.4 cm from the jack: team 2">
+    <input class="boule sans" type="radio" name="b2" id="b2-sans" autocomplete="off" style="--x:0.7535;--y:0.5427" aria-label="Boule 2, 12.4 cm from the jack: no team">
+    <input class="boule q" type="radio" name="b3" id="b3-q" checked autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, 33.5 cm from the jack: team 2, guessed">
+    <input class="boule e1" type="radio" name="b3" id="b3-e1" autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, 33.5 cm from the jack: team 1">
+    <input class="boule e2" type="radio" name="b3" id="b3-e2" autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, 33.5 cm from the jack: team 2">
+    <input class="boule sans" type="radio" name="b3" id="b3-sans" autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, 33.5 cm from the jack: no team">
+
+    <picture class="scene scene--sol">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/avif" sizes="max(106vw,152vh)" srcset="../assets/img/terrain-large-1600.avif 1600w, ../assets/img/terrain-large-2560.avif 2560w">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/webp" srcset="../assets/img/terrain-large-1600.webp">
+      <source type="image/avif" srcset="../assets/img/terrain-haut-1100.avif">
+      <img src="../assets/img/terrain-haut-1100.webp" alt="Camera view: an orange jack, two steel boules and a bronze one on a gravel pitch, in the shade of a tree." fetchpriority="high">
+    </picture>
+    <div class="voile"></div>
+    <svg class="scene scene--ar" viewBox="0 0 2560 3840" aria-hidden="true">
+      <path class="filet de1" pathLength="1" d="M1632 1902L1289 2032"/><path class="filet de2" pathLength="1" d="M1711 1914L1856 2027"/><path class="filet de3" pathLength="1" d="M1714 1861L2145 1585"/>
+      <g class="point jack" style="--x:1675px;--y:1886px"><path class="naissante" pathLength="1" d="M0 -44A44 44 0 1 1 -.1 -44"/><circle class="fantome" r="44" pathLength="24"/></g>
+      <g class="point boule1 de1" style="--x:1203px;--y:2064px"><path class="naissante" pathLength="1" d="M0 -90A90 90 0 1 1 -.1 -90"/><circle class="fantome" r="90" pathLength="24"/><g class="numero"><circle r="33"/><text y="13">1</text></g><g class="devinee"><circle r="26"/><text y="12">?</text></g></g>
+      <g class="point boule2 de2" style="--x:1929px;--y:2084px"><path class="naissante" pathLength="1" d="M0 -90A90 90 0 1 1 -.1 -90"/><circle class="fantome" r="90" pathLength="24"/><g class="numero"><circle r="33"/><text y="13">2</text></g><g class="devinee"><circle r="26"/><text y="12">?</text></g></g>
+      <g class="point boule3 de3" style="--x:2222px;--y:1535px"><path class="naissante" pathLength="1" d="M0 -90A90 90 0 1 1 -.1 -90"/><circle class="fantome" r="90" pathLength="24"/><g class="numero"><circle r="33"/><text y="13">3</text></g><g class="devinee"><circle r="26"/><text y="12">?</text></g></g>
+      <g class="point valeur de1" style="--x:1444px;--y:1917px"><g><rect x="-76" y="-27" width="152" height="54" rx="27"/><text y="11">21.7 cm</text></g></g>
+      <g class="point valeur de3" style="--x:1899px;--y:1675px"><g><rect x="-76" y="-27" width="152" height="54" rx="27"/><text y="11">33.5 cm</text></g></g>
+      <g class="point valeur de2 tete" style="--x:1852px;--y:1913px"><g><rect x="-76" y="-27" width="152" height="54" rx="27"/><text y="11">12.4 cm</text></g></g>
+    </svg>
+
+    <div class="volet">
+      <p class="volet__titre" role="status"><span class="consigne">Frame the jack and the boules</span><span class="verdict">Boule 2 holds the point</span></p>
+      <p class="volet__score" role="status"><span class="s11">Team 1 scores 1 point</span><span class="s12">Team 1 scores 2 points</span><span class="s21">Team 2 scores 1 point</span><span class="s22">Team 2 scores 2 points</span><span class="s0">Tap the boules to assign the teams</span></p>
+      <p class="volet__aide">“?”: guessed team, tap the boule to fix it</p>
+      <ol class="podium">
+        <li class="de2 tete"><svg class="trophee" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span>Boule 2</span><i class="puce" aria-hidden="true"><span class="devinee">?</span></i><b>12.4 cm</b></li>
+        <li class="de1"><svg class="trophee" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span>Boule 1</span><i class="puce" aria-hidden="true"><span class="devinee">?</span></i><b>21.7 cm</b></li>
+        <li class="de3"><svg class="trophee" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span>Boule 3</span><i class="puce" aria-hidden="true"><span class="devinee">?</span></i><b>33.5 cm</b></li>
+      </ol>
+    </div>
+  </div>
+</div>
 
 <main>
 
-  <!-- 1. Accroche -->
-  <section class="enveloppe accroche-bloc">
+  <!-- 2. Team recognition -->
+  <section class="sombre">
+    <div class="enveloppe capture capture--gauche">
+      <img class="ecran" src="../assets/img/montrer-en.webp" width="760" height="1648" loading="lazy" decoding="async" alt="“Set 1: whose is it?” screen: a boule inside the aiming circle, and two buttons to pick its team, Les Azurs or Les Ocres.">
+      <div class="capture__texte">
+        <h2>It recognises each team’s boules</h2>
+        <p class="accroche">Before the first end, show one boule per player, close up, and pick its team. Mène remembers what it looks like, then suggests a team for every boule measured in auto mode.</p>
+        <p class="accroche">You can skip this step and assign the teams during the first end. If two sets look alike and Mène gets one wrong, tap the boule to fix it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The game -->
+  <section class="partie">
+    <div class="enveloppe partie__tete">
+      <h2>Keep score to 13</h2>
+      <div><p>In singles, doubles or triples. You can record a scoreless end too, and undo the last one.</p></div>
+    </div>
+    <ul class="partie__ecrans">
+      <li>
+        <picture>
+          <source media="(prefers-color-scheme:dark)" srcset="../assets/img/suivi-en-sombre.webp">
+          <img class="ecran" src="../assets/img/suivi-en-clair.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Game in progress: Les Azurs 7, Les Ocres 4, three ends played.">
+        </picture>
+        <div>
+          <h3>The current game</h3>
+          <p>Measure the end and the points are added. You can also tap a team to enter them yourself.</p>
+        </div>
+      </li>
+      <li>
+        <picture>
+          <source media="(prefers-color-scheme:dark)" srcset="../assets/img/detail-en-sombre.webp">
+          <img class="ecran" src="../assets/img/detail-en-clair.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Details of a game finished 13 to 7, end by end.">
+        </picture>
+        <div>
+          <h3>The history</h3>
+          <p>Every finished game is there, end by end.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 4. Verdict photo -->
+  <section class="enveloppe bloc photo">
+    <img src="../assets/img/fanny-en.webp" width="960" height="1280" loading="lazy" decoding="async" alt="Framed end-of-game photo with the “Fanny!” stamp and the score: Les Azurs 13, Les Ocres 0.">
+    <div class="photo__texte">
+      <h2>Winners, photograph the losers!</h2>
+      <p class="accroche">When the game is over, take the photo. Mène adds the frame and the score, with a stamp if it’s a fanny (13 to 0).</p>
+      <p class="accroche">Then send it to whoever you like. It doesn’t go into your gallery.</p>
+    </div>
+  </section>
+
+  <!-- 5. Manual measuring -->
+  <section class="sombre">
+    <div class="enveloppe capture">
+      <div class="capture__texte">
+        <h2>You can also aim yourself</h2>
+        <p class="accroche">Manual measuring is free, forever. You aim at the jack, then at each boule, anywhere the app detects the ground.</p>
+        <p class="accroche">Auto mode is made for daylight, on gravel, sand or dirt. Stand a metre or two away and play with a brightly coloured jack. If it can’t keep up, switch to manual.</p>
+      </div>
+      <img class="ecran" src="../assets/img/visee-en.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Manual measuring screen: the reticle aims at a second boule, the button offers “Mark boule 2”.">
+    </div>
+  </section>
+
+  <!-- 6. Free and one-time purchase -->
+  <section class="enveloppe bloc offre">
+    <div class="offre__texte">
+      <h2>Measuring stays free, forever</h2>
+      <p class="accroche">The rest is a one-time purchase, with no subscription. There are no ads and no account to create.</p>
+      <p class="accroche">During the test, you can unlock everything for free in the app.</p>
+    </div>
+    <table>
+      <thead>
+        <tr><td></td><th scope="col">Free</th><th scope="col">One-time purchase</th></tr>
+      </thead>
+      <tbody>
+          <tr><th scope="row">Manual measuring, which boule holds the point</th><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Automatic detection</th><td>3 tries</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Teams recognised, points for the end counted</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Games, scores and history</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Verdict photo to share</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 7. Privacy and phone -->
+  <section class="enveloppe bloc duo">
     <div>
-      <p class="capitale">Augmented-reality measuring</p>
-      <h1>Who holds the point?</h1>
-      <p class="accroche">Mène measures boule-to-jack distances in augmented
-      reality, edge to edge, in centimetres — and tells you which boule
-      holds the point.</p>
-      <div class="magasins">
-        <span class="bouton" aria-disabled="true">Coming soon to Google&nbsp;Play</span>
-        <span class="bouton" aria-disabled="true">Coming soon to the App&nbsp;Store</span>
-      </div>
-      <p class="discret">Mène isn't published yet.</p>
+      <h2>Mène collects nothing about you</h2>
+      <p>Your phone analyses the camera frames itself, live, without storing or sending them.</p>
+      <p>Your games stay on the device. If Android backup is on, it also copies them to your Google account. For augmented reality and purchases, the app relies on Google components; the policy explains what they may transmit.</p>
+      <p><a href="privacy/">Read the privacy policy</a></p>
     </div>
-    <figure class="tel maquette" id="maquette-mesure">
-      <div class="tel__ecran">
-        <!-- Ground illustrated, not a photo: a deliberate reconstruction. -->
-        <svg class="sol" viewBox="0 0 180 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <rect width="180" height="320" fill="#6E6455"/>
-          <g fill="#7D7364">
-            <circle cx="18" cy="44" r="3"/><circle cx="57" cy="27" r="2"/><circle cx="99" cy="52" r="3.5"/>
-            <circle cx="141" cy="35" r="2.5"/><circle cx="33" cy="96" r="2"/><circle cx="75" cy="120" r="3"/>
-            <circle cx="123" cy="104" r="2"/><circle cx="162" cy="132" r="3"/><circle cx="9" cy="164" r="2.5"/>
-            <circle cx="51" cy="188" r="3"/><circle cx="93" cy="172" r="2"/><circle cx="135" cy="196" r="3.5"/>
-            <circle cx="24" cy="236" r="2"/><circle cx="66" cy="260" r="3"/><circle cx="108" cy="244" r="2.5"/>
-            <circle cx="150" cy="268" r="2"/><circle cx="39" cy="300" r="3"/><circle cx="117" cy="292" r="2"/>
-          </g>
-          <g fill="#5F5648">
-            <circle cx="30" cy="62" r="2"/><circle cx="84" cy="40" r="1.5"/><circle cx="126" cy="70" r="2.5"/>
-            <circle cx="45" cy="140" r="2"/><circle cx="105" cy="132" r="1.5"/><circle cx="156" cy="158" r="2"/>
-            <circle cx="15" cy="208" r="2.5"/><circle cx="72" cy="220" r="1.5"/><circle cx="129" cy="232" r="2"/>
-            <circle cx="54" cy="278" r="2"/><circle cx="144" cy="306" r="1.5"/>
-          </g>
-          <!-- AR layer: lines, jack, rings. Chartreuse #CDF564,
-               ivory #E9D9B0. Geometry from ar_overlay.dart. -->
-          <!-- The scene fits between y=30 and y=185: the sheet covers from
-               y=190 down, and anything below it disappears. The three boules
-               move away from the jack in podium order. -->
-          <g stroke="#CDF564" fill="none" stroke-linecap="round">
-            <path d="M92 46 L60 92" stroke-width="5" opacity=".28"/>
-            <path d="M92 46 L60 92" stroke-width="1.6"/>
-            <path d="M92 46 L144 112" stroke-width="5" opacity=".28"/>
-            <path d="M92 46 L144 112" stroke-width="1.6"/>
-            <path d="M92 46 L80 158" stroke-width="5" opacity=".28"/>
-            <path d="M92 46 L80 158" stroke-width="1.6"/>
-          </g>
-          <circle cx="92" cy="46" r="6" fill="#E9D9B0"/>
-          <circle cx="92" cy="46" r="9" fill="none" stroke="#CDF564" stroke-width="2"/>
-          <g fill="none">
-            <circle cx="60" cy="92" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="60" cy="92" r="22" stroke="#CDF564" stroke-width="2.4"/>
-            <circle cx="144" cy="112" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="144" cy="112" r="22" stroke="#CDF564" stroke-width="2.4"/>
-            <circle cx="80" cy="158" r="22" stroke="#CDF564" stroke-width="7" opacity=".3"/>
-            <circle cx="80" cy="158" r="22" stroke="#CDF564" stroke-width="2.4"/>
-          </g>
-          <g font-family="Outfit" font-size="13" font-weight="700" fill="#FFF" text-anchor="middle">
-            <text x="60" y="97">1</text><text x="144" y="117">2</text><text x="80" y="163">3</text>
-          </g>
-          <!-- Distance chips: rank 1 solid chartreuse, the others on scrim.
-               Placed BESIDE their ring, never across the stroke. -->
-          <g class="chiffre" font-family="Outfit" font-size="13" text-anchor="middle">
-            <rect x="6" y="48" width="48" height="19" rx="9.5" fill="#CDF564"/>
-            <text x="30" y="62" fill="#252B12">12.4 cm</text>
-            <rect x="118" y="68" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
-            <text x="142" y="82" fill="#FFF">23.8 cm</text>
-            <rect x="6" y="148" width="48" height="19" rx="9.5" fill="rgb(20 22 12 / .72)" stroke="#CDF564" stroke-opacity=".4"/>
-            <text x="30" y="162" fill="#FFF">41.0 cm</text>
-          </g>
-        </svg>
-        <div class="volet">
-          <div class="volet__poignee"></div>
-          <p class="volet__consigne">Boule 1 holds the point</p>
-          <ol class="podium">
-            <li class="rang rang--un"><span class="rang__jeton">1</span>Boule 1<span class="rang__val">12.4 cm</span></li>
-            <li class="rang"><span class="rang__jeton">2</span>Boule 2<span class="rang__val">23.8 cm</span></li>
-            <li class="rang"><span class="rang__jeton">3</span>Boule 3<span class="rang__val">41.0 cm</span></li>
-          </ol>
-        </div>
-      </div>
-      <figcaption class="reconstitution">Reconstruction of the measuring screen</figcaption>
-    </figure>
-  </section>
-
-  <!-- 2. Fonctionnement -->
-  <section class="enveloppe section" id="fonctionnement">
-    <h2>No tape measure, no argument</h2>
-    <p class="accroche">Place the marker on the jack, then on each boule:
-    Mène measures the edge-to-edge distances in augmented reality and tells
-    you which boule holds the point.</p>
-    <div class="etapes">
-      <div class="etape">
-        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/></svg>
-        <div><h3>Aim at the jack</h3>
-          <p>Slowly sweep the ground: the app locks onto the plane, then
-          you place the marker at the reticle.</p></div>
-      </div>
-      <div class="etape">
-        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528"/></svg>
-        <div><h3>Aim at each boule</h3>
-          <p>One marker per boule. Distances appear live, in centimetres,
-          edge to edge.</p></div>
-      </div>
-      <div class="etape">
-        <svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>
-        <div><h3>The app decides</h3>
-          <p>The ranking locks and the boule that holds the point is
-          named. Or not: see below.</p></div>
-      </div>
+    <div>
+      <h2>You need an ARCore-compatible Android phone</h2>
+      <p>ARCore is Google’s augmented reality. Without it the app still installs, but it warns you that it can’t measure.</p>
+      <p>Mène is available in French, English, Spanish, Italian, German and Dutch. There is no iPhone version.</p>
+      <p><a href="https://developers.google.com/ar/devices">See compatible devices</a></p>
     </div>
   </section>
 
-  <!-- 3. Ce que fait Mène -->
-  <section class="enveloppe section" id="fonctions">
-    <h2>What Mène does</h2>
-    <div class="grille">
-      <div class="carte">
-        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></svg>
-        <h3>Distances, edge to edge</h3>
-        <p>In centimetres, from the edge of the boule to the edge of the
-        jack — not centre to centre.</p>
-      </div>
-      <div class="carte">
-        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-        <h3>And when it's too close, it says so</h3>
-        <p>Under a two-centimetre gap between the top two, Mène abstains
-        instead of naming a winner: “Too close to call — get the tape
-        measure.”</p>
-      </div>
-      <div class="carte">
-        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-        <h3>Counting the points</h3>
-        <p>Tag each boule to its team with a tap: the score for the end
-        appears.</p>
-      </div>
-      <div class="carte">
-        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2"/><path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2"/><path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3"/><path d="M4 22h16"/><path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z"/><path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3"/></svg>
-        <h3>The game to 13</h3>
-        <p>Score, victory announcement, fanny, game history and
-        end-by-end detail.</p>
-      </div>
-      <div class="carte">
-        <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
-        <h3>The end-of-game photo</h3>
-        <p>A photo framed in the app's colours, ready to send to whoever
-        you like — with a special frame for the fanny.</p>
-      </div>
+  <!-- 8. Closed test -->
+  <section class="test" id="test">
+    <div class="enveloppe test__corps">
+      <h2>Come and test it on your pitch</h2>
+      <p>Mène is in closed testing on Google Play. Send me the address of your Google account and I’ll add you to the list of testers. I won’t use it for anything else.</p>
+      <a class="bouton" href="mailto:nans.marchismouren@gmail.com?subject=Testing%20M%C3%A8ne">Ask to test</a>
     </div>
-  </section>
-
-  <!-- 4. Deux façons de pointer -->
-  <section class="enveloppe section" id="pointage">
-    <h2>Two ways to measure</h2>
-    <div class="duo">
-      <div class="carte">
-        <h3>Manual</h3>
-        <p>You aim at each object with the reticle. It's the free mode,
-        and the one that works everywhere.</p>
-      </div>
-      <div class="carte">
-        <h3>Automatic</h3>
-        <p>The app locates the boules on its own — in broad daylight, on
-        gravel, sand or dirt, at one to three metres. Outside that
-        envelope, manual mode takes over.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Gratuit et payant -->
-  <section class="enveloppe section" id="offre">
-    <h2>Free and paid</h2>
-    <div class="duo">
-      <div class="carte">
-        <h3>Free, forever</h3>
-        <p>The complete manual measuring: placing the markers, reading
-        the distances, seeing which boule holds the point. No ads, no
-        account.</p>
-      </div>
-      <div class="carte">
-        <h3>A one-time purchase — no subscription</h3>
-        <ul class="liste">
-          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Point counting for the end</li>
-          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Automatic boule detection</li>
-          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Games, scores and history</li>
-          <li><svg class="oeil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Sharing the verdict as a photo</li>
-        </ul>
-        <p class="discret">During the beta, everything unlocks freely
-        inside the app.</p>
-      </div>
-    </div>
-    <figure class="tel maquette" id="maquette-accueil">
-      <div class="tel__ecran">
-        <div class="accueil">
-          <div class="accueil__haut">
-            <svg class="oeil accueil__info" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          </div>
-          <div class="accueil__milieu">
-            <p class="wordmark wordmark--maquette">mène.</p>
-            <p class="accueil__slogan">Who holds the point?</p>
-          </div>
-          <div class="accueil__illustration">
-            <!-- Geometry copied from lib/ui/core/widgets/boules_illustration.dart (mene repo), not derived: no automatic synchronisation. -->
-            <svg class="accueil__silhouette" viewBox="0 0 250 200" aria-hidden="true">
-              <g fill="none" stroke-linecap="round">
-                <path d="M120.85 78.53 L128.62 70.59" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4"/>
-                <path d="M155.25 100.85 L142.10 72.86" stroke="#C75B39" stroke-width="1.6" stroke-dasharray="4 4" opacity=".55"/>
-                <circle cx="168" cy="128" r="27" stroke="currentColor" stroke-width="2.5" opacity=".55"/>
-                <circle cx="95" cy="105" r="34" stroke="currentColor" stroke-width="2.5"/>
-              </g>
-              <circle cx="137" cy="62" r="9" fill="#C75B39"/>
-            </svg>
-          </div>
-          <div class="accueil__bas">
-            <span class="bouton">Measure</span>
-            <span class="bouton bouton--creux">Games</span>
-          </div>
-        </div>
-      </div>
-      <figcaption class="reconstitution">Reconstruction of the home screen</figcaption>
-    </figure>
-  </section>
-
-  <!-- 6. Vie privée -->
-  <section class="enveloppe section" id="vie-privee">
-    <svg class="oeil oeil--action" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-    <h2>Mène collects nothing and sends nothing</h2>
-    <p class="accroche">The Android version doesn't even request the
-    Internet permission. Camera images are analysed on the device. Your
-    games stay on your phone.</p>
-    <p><a class="bouton bouton--creux" href="privacy/">Read the privacy policy</a></p>
-  </section>
-
-  <!-- 7. Ce qu'il vous faut -->
-  <section class="enveloppe section" id="materiel">
-    <h2>What you need</h2>
-    <p>A phone compatible with augmented reality — ARCore on Android,
-    ARKit on iPhone — and a ground surface the app can detect a plane on.
-    On an incompatible device, Mène says so and does not try to measure.</p>
-    <p><a href="https://developers.google.com/ar/devices">List of
-    ARCore-compatible devices</a></p>
   </section>
 
 </main>
 
 <footer class="enveloppe pied discret">
-  <span>Mène — measuring app for pétanque.<br>Publisher: Nans Marchis-Mouren, individual, France.</span>
+  <span>Mène, published by Nans Marchis-Mouren.</span>
   <a href="mailto:nans.marchismouren@gmail.com">nans.marchismouren@gmail.com</a>
   <a href="privacy/">Privacy</a>
   <a href="../" hreflang="fr" lang="fr">Français</a>
-  <span>Font <a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a> (OFL) ·
-  Icons <a href="https://lucide.dev">Lucide</a> (MIT)</span>
+  <p class="pied__credits"><a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a> typeface (OFL), <a href="https://lucide.dev">Lucide</a> icons (ISC).</p>
 </footer>
 
 </body>
