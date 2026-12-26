@@ -3,18 +3,23 @@
 Tout ce qui est dans `assets/img/` est committé ; rien n'est régénéré à la
 publication. Ce dossier garde la recette.
 
-## Les terrains : des images de synthèse
+## Les terrains : des photos générées
 
-`scene.py` rend un terrain de pétanque dans Blender (4.5, Cycles). Chaque
-`.json` décrit une vue : position du cochonnet, distance bord à bord et angle de
-chaque boule, caméra, soleil, ombre des feuilles. Les distances affichées sur le
-site sont donc celles de la scène, calculées avec la formule de l'app
-(`distanceBordABordMm`, boule de 74 mm, cochonnet de 30 mm).
+Aucune n'est une vraie photo. Chaque terrain se fait en deux temps :
+
+1. `scene.py` rend la scène dans Blender (4.5, Cycles). Chaque `.json` décrit
+   une vue : position du cochonnet, distance bord à bord et angle de chaque
+   boule, caméra, soleil, ombre des feuilles. Les distances affichées sur le site
+   sont donc celles de la scène, calculées avec la formule de l'app
+   (`distanceBordABordMm`, boule de 74 mm, cochonnet de 30 mm).
+2. Gemini en fait une photo, avec le rendu en image jointe et le texte de
+   `prompts.md`. Les boules doivent rester à leur place : poser les cercles du
+   `.json` de projection sur la photo pour le vérifier.
 
 | Vue | Sert à |
 |---|---|
-| `hero.json` | le haut de la page et la démonstration |
-| `montrer.json` | le fond de la capture « Montrer les boules » : une boule à 40 cm, dans le cercle de l'app |
+| `hero.json` | le haut de la page, la démonstration et les images de partage |
+| `montrer.json` | le fond de la capture « Montrer les boules » : deux boules de chaque côté de la ligne, vues d'en haut |
 | `visee.json` | le fond de la capture de mesure manuelle |
 | `photo.json` | le fond de la photo du verdict |
 
@@ -34,18 +39,19 @@ Changer la scène oblige à reporter ces coordonnées.
 
 ## Les écrans : de vraies captures
 
-Ce sont les composables de l'app 0.20.3, rendus par Roborazzi dans le dépôt
+Ce sont les composables de l'app 0.23.0, rendus par Roborazzi dans le dépôt
 applicatif `mene`, en 1233 × 2673, français et anglais. Les écrans de
-visée et « Montrer les boules » et la photo du verdict sont posés sur les rendus
-ci-dessus. La partie racontée est toujours la même : Les Azurs contre Les Ocres, 7 à 4
-après trois mènes, puis 13 à 7.
+visée et « Montrer les boules » et la photo du verdict sont posés sur les photos
+ci-dessus ; `montrer` et `visee`, en 9:16, sont recadrées au centre à ce
+format. La partie racontée est toujours la même : Les Azurs contre Les Ocres,
+7 à 4 après trois mènes, puis 13 à 7.
 
 Noms attendus : `visee-fr.png`, `montrer-fr.png`, `fanny-fr.png`,
 `suivi-fr-clair.png`, `suivi-fr-sombre.png`, de même pour `detail`, puis tout
 en `-en`.
 
 ```sh
-python3 tools/visuels/images.py /tmp/rendus /tmp/captures
+python3 tools/visuels/images.py /tmp/photos /tmp/captures
 ```
 
 Les captures sont à refaire quand ces écrans changent dans l'app.

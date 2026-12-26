@@ -53,8 +53,8 @@
     <input class="boule sans" type="radio" name="b3" id="b3-sans" autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, à 33,5 cm du cochonnet : sans équipe">
 
     <picture class="scene scene--sol">
-      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/avif" sizes="max(106vw,152vh)" srcset="assets/img/terrain-large-1600.avif 1600w, assets/img/terrain-large-2560.avif 2560w">
-      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/webp" srcset="assets/img/terrain-large-1600.webp">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/avif" srcset="assets/img/terrain-large-1664.avif">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/webp" srcset="assets/img/terrain-large-1664.webp">
       <source type="image/avif" srcset="assets/img/terrain-haut-1100.avif">
       <img src="assets/img/terrain-haut-1100.webp" alt="Vue de la caméra : un cochonnet orange, deux boules d’acier et une boule bronze sur un terrain de gravier, à l’ombre d’un arbre." fetchpriority="high">
     </picture>
@@ -72,7 +72,7 @@
 
     <div class="volet">
       <p class="volet__titre" role="status"><span class="consigne">Cadre le cochonnet et les boules</span><span class="verdict">La boule 2 tient le point</span></p>
-      <p class="volet__score" role="status"><span class="s11">Équipe 1 marque 1 point</span><span class="s12">Équipe 1 marque 2 points</span><span class="s21">Équipe 2 marque 1 point</span><span class="s22">Équipe 2 marque 2 points</span><span class="s0">Touche les boules pour attribuer les équipes</span></p>
+      <p class="volet__score" role="status"><span class="s11">+1 point pour Équipe 1</span><span class="s12">+2 points pour Équipe 1</span><span class="s21">+1 point pour Équipe 2</span><span class="s22">+2 points pour Équipe 2</span><span class="s0 q2">Boule 2 : à quelle équipe ?</span><span class="s0 q1">Boule 1 : à quelle équipe ?</span><span class="s0 q3">Boule 3 : à quelle équipe ?</span><span class="s0 qa">Il manque la meilleure boule adverse</span></p>
       <p class="volet__aide">« ? » : équipe devinée, touche la boule pour corriger</p>
       <ol class="podium">
         <li class="de2 tete"><svg class="trophee" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span>Boule 2</span><i class="puce" aria-hidden="true"><span class="devinee">?</span></i><b>12,4 cm</b></li>
@@ -88,11 +88,11 @@
   <!-- 2. La reconnaissance des équipes -->
   <section class="sombre">
     <div class="enveloppe capture capture--gauche">
-      <img class="ecran" src="assets/img/montrer-fr.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Écran « Jeu 1 : à qui ? » : une boule dans le cercle de visée, et deux boutons pour choisir son équipe, Les Azurs ou Les Ocres.">
+      <img class="ecran" src="assets/img/montrer-fr.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Écran « Montrer les boules » : deux boules de chaque côté d’une ligne blanche, entourées à la couleur de leur équipe, Les Azurs à gauche et Les Ocres à droite. En bas : 4 boules trouvées.">
       <div class="capture__texte">
         <h2>Elle reconnaît les boules de chaque équipe</h2>
-        <p class="accroche">Avant la première mène, montre de près une boule de chaque joueur et choisis son équipe. Mène retient à quoi elle ressemble, puis propose une équipe pour chaque boule mesurée en mode auto.</p>
-        <p class="accroche">Tu peux sauter cette étape et indiquer les équipes à la première mène. Si deux jeux se ressemblent et que Mène se trompe, touche la boule pour corriger.</p>
+        <p class="accroche">Avant la première mène, pose une boule par joueur au sol, une équipe de chaque côté de la ligne, et filme-les d’en haut. Mène les retient toute seule. En mode auto, elle devine ensuite l’équipe de chaque boule mesurée.</p>
+        <p class="accroche">Tu peux sauter cette étape. Si Mène ne sait pas à qui est une boule qui décide du score, elle te le demande. Si elle se trompe, touche la boule pour corriger.</p>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@
   <section class="partie">
     <div class="enveloppe partie__tete">
       <h2>Le score jusqu’à 13</h2>
-      <div><p>En tête-à-tête, en doublette ou en triplette. Une mène nulle se note aussi, et tu peux annuler la dernière mène.</p></div>
+      <div><p>En tête-à-tête, en doublette ou en triplette. Une mène nulle se note aussi, et tu peux annuler la dernière mène. Les noms et le format se changent en cours de partie.</p></div>
     </div>
     <ul class="partie__ecrans">
       <li>
@@ -111,7 +111,7 @@
         </picture>
         <div>
           <h3>La partie en cours</h3>
-          <p>Mesure la mène et les points s’ajoutent. Tu peux aussi toucher une équipe pour les saisir toi-même.</p>
+          <p>Mesure la mène, confirme les points et ils s’ajoutent au score. Pour les saisir sans mesurer, touche « Marquer ».</p>
         </div>
       </li>
       <li>
@@ -121,7 +121,7 @@
         </picture>
         <div>
           <h3>L’historique</h3>
-          <p>Tu retrouves chaque partie terminée, mène par mène.</p>
+          <p>Tu retrouves chaque partie, mène par mène. Une partie arrêtée se reprend plus tard. Après une victoire, la revanche se lance en un appui, avec les mêmes équipes et les mêmes boules.</p>
         </div>
       </li>
     </ul>
@@ -133,7 +133,7 @@
     <div class="photo__texte">
       <h2>Aux vainqueurs de photographier les perdants !</h2>
       <p class="accroche">À la fin de la partie, prends la photo. Mène ajoute le cadre et le score, avec un tampon si c’est une fanny.</p>
-      <p class="accroche">Tu l’envoies ensuite à qui tu veux. Elle ne va pas dans ta galerie.</p>
+      <p class="accroche">Tu l’envoies ensuite à qui tu veux. Elle ne va pas dans ta galerie. Tu peux aussi envoyer le score sans photo.</p>
     </div>
   </section>
 
@@ -142,8 +142,8 @@
     <div class="enveloppe capture">
       <div class="capture__texte">
         <h2>Tu peux aussi viser toi-même</h2>
-        <p class="accroche">La mesure manuelle est gratuite, pour toujours. Tu vises le cochonnet, puis chaque boule, partout où l’app détecte le sol.</p>
-        <p class="accroche">Le mode auto est fait pour le plein jour, sur du gravier, du sable ou de la terre. Tiens-toi à un mètre ou deux et joue avec un cochonnet de couleur vive. Si ça ne suit pas, passe en manuel.</p>
+        <p class="accroche">La mesure manuelle est gratuite, pour toujours. Tu vises le cochonnet, puis chaque boule, partout où l’app détecte le sol. Si tu en oublies une, tu l’ajoutes au résultat.</p>
+        <p class="accroche">Le mode auto est fait pour le plein jour, sur du gravier, du sable ou de la terre. Filme debout au-dessus du jeu, téléphone en portrait, et joue avec un cochonnet de couleur vive. Si Mène ne le voit pas, touche-le à l’écran. Si ça ne suit pas, passe en manuel.</p>
       </div>
       <img class="ecran" src="assets/img/visee-fr.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Écran de mesure manuelle : le réticule vise une deuxième boule, le bouton propose « Poser la boule 2 ».">
     </div>
@@ -153,7 +153,7 @@
   <section class="enveloppe bloc offre">
     <div class="offre__texte">
       <h2>La mesure reste gratuite, pour toujours</h2>
-      <p class="accroche">Le reste s’achète une fois, sans abonnement. Il n’y a ni pub ni compte à créer.</p>
+      <p class="accroche">Le reste s’achète une fois, sans abonnement. Il n’y a ni pub ni compte à créer. Quand la détection automatique donne un résultat trop serré pour trancher, l’essai ne compte pas.</p>
       <p class="accroche">Pendant le test, tu débloques tout gratuitement dans l’app.</p>
     </div>
     <table>
@@ -165,7 +165,7 @@
           <tr><th scope="row">Détection automatique</th><td>3 essais</td><td>Illimitée</td></tr>
           <tr><th scope="row">Équipes reconnues, points de la mène comptés</th><td class="non">Non</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Inclus"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Parties, scores et historique</th><td class="non">Non</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Inclus"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
-          <tr><th scope="row">Photo du verdict à partager</th><td class="non">Non</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Inclus"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Score à partager, avec ou sans photo</th><td class="non">Non</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Inclus"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
       </tbody>
     </table>
   </section>

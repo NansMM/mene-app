@@ -53,8 +53,8 @@
     <input class="boule sans" type="radio" name="b3" id="b3-sans" autocomplete="off" style="--x:0.8680;--y:0.3997" aria-label="Boule 3, 33.5 cm from the jack: no team">
 
     <picture class="scene scene--sol">
-      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/avif" sizes="max(106vw,152vh)" srcset="../assets/img/terrain-large-1600.avif 1600w, ../assets/img/terrain-large-2560.avif 2560w">
-      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/webp" srcset="../assets/img/terrain-large-1600.webp">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/avif" srcset="../assets/img/terrain-large-1664.avif">
+      <source media="(min-width:56rem) and (min-aspect-ratio:6/5)" type="image/webp" srcset="../assets/img/terrain-large-1664.webp">
       <source type="image/avif" srcset="../assets/img/terrain-haut-1100.avif">
       <img src="../assets/img/terrain-haut-1100.webp" alt="Camera view: an orange jack, two steel boules and a bronze one on a gravel pitch, in the shade of a tree." fetchpriority="high">
     </picture>
@@ -72,7 +72,7 @@
 
     <div class="volet">
       <p class="volet__titre" role="status"><span class="consigne">Frame the jack and the boules</span><span class="verdict">Boule 2 holds the point</span></p>
-      <p class="volet__score" role="status"><span class="s11">Team 1 scores 1 point</span><span class="s12">Team 1 scores 2 points</span><span class="s21">Team 2 scores 1 point</span><span class="s22">Team 2 scores 2 points</span><span class="s0">Tap the boules to assign the teams</span></p>
+      <p class="volet__score" role="status"><span class="s11">+1 point for Team 1</span><span class="s12">+2 points for Team 1</span><span class="s21">+1 point for Team 2</span><span class="s22">+2 points for Team 2</span><span class="s0 q2">Boule 2: which team?</span><span class="s0 q1">Boule 1: which team?</span><span class="s0 q3">Boule 3: which team?</span><span class="s0 qa">The opponents’ best boule is missing</span></p>
       <p class="volet__aide">“?”: guessed team, tap the boule to fix it</p>
       <ol class="podium">
         <li class="de2 tete"><svg class="trophee" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></svg><span>Boule 2</span><i class="puce" aria-hidden="true"><span class="devinee">?</span></i><b>12.4 cm</b></li>
@@ -88,11 +88,11 @@
   <!-- 2. Team recognition -->
   <section class="sombre">
     <div class="enveloppe capture capture--gauche">
-      <img class="ecran" src="../assets/img/montrer-en.webp" width="760" height="1648" loading="lazy" decoding="async" alt="“Set 1: whose is it?” screen: a boule inside the aiming circle, and two buttons to pick its team, Les Azurs or Les Ocres.">
+      <img class="ecran" src="../assets/img/montrer-en.webp" width="760" height="1648" loading="lazy" decoding="async" alt="“Show the boules” screen: two boules on each side of a white line, circled in their team’s colour, Les Azurs on the left and Les Ocres on the right. At the bottom: 4 boules found.">
       <div class="capture__texte">
         <h2>It recognises each team’s boules</h2>
-        <p class="accroche">Before the first end, show one boule per player, close up, and pick its team. Mène remembers what it looks like, then suggests a team for every boule measured in auto mode.</p>
-        <p class="accroche">You can skip this step and assign the teams during the first end. If two sets look alike and Mène gets one wrong, tap the boule to fix it.</p>
+        <p class="accroche">Before the first end, place one boule per player on the ground, one team on each side of the line, and film them from above. Mène remembers them by itself. In auto mode, it then guesses the team of every boule it measures.</p>
+        <p class="accroche">You can skip this step. If Mène can’t tell whose boule it is and the score depends on it, it asks you. If it gets one wrong, tap the boule to fix it.</p>
       </div>
     </div>
   </section>
@@ -101,7 +101,7 @@
   <section class="partie">
     <div class="enveloppe partie__tete">
       <h2>Keep score to 13</h2>
-      <div><p>In singles, doubles or triples. You can record a scoreless end too, and undo the last one.</p></div>
+      <div><p>In singles, doubles or triples. You can record a scoreless end too, and undo the last one. Names and format can be changed during the game.</p></div>
     </div>
     <ul class="partie__ecrans">
       <li>
@@ -111,7 +111,7 @@
         </picture>
         <div>
           <h3>The current game</h3>
-          <p>Measure the end and the points are added. You can also tap a team to enter them yourself.</p>
+          <p>Measure the end, confirm the points and they’re added to the score. To enter them without measuring, tap “Add points”.</p>
         </div>
       </li>
       <li>
@@ -121,7 +121,7 @@
         </picture>
         <div>
           <h3>The history</h3>
-          <p>Every finished game is there, end by end.</p>
+          <p>Every game is there, end by end. A game you stopped can be resumed later. After a win, one tap starts the rematch, with the same teams and the same boules.</p>
         </div>
       </li>
     </ul>
@@ -133,7 +133,7 @@
     <div class="photo__texte">
       <h2>Winners, photograph the losers!</h2>
       <p class="accroche">When the game is over, take the photo. Mène adds the frame and the score, with a stamp if it’s a fanny (13 to 0).</p>
-      <p class="accroche">Then send it to whoever you like. It doesn’t go into your gallery.</p>
+      <p class="accroche">Then send it to whoever you like. It doesn’t go into your gallery. You can also send the score without a photo.</p>
     </div>
   </section>
 
@@ -142,8 +142,8 @@
     <div class="enveloppe capture">
       <div class="capture__texte">
         <h2>You can also aim yourself</h2>
-        <p class="accroche">Manual measuring is free, forever. You aim at the jack, then at each boule, anywhere the app detects the ground.</p>
-        <p class="accroche">Auto mode is made for daylight, on gravel, sand or dirt. Stand a metre or two away and play with a brightly coloured jack. If it can’t keep up, switch to manual.</p>
+        <p class="accroche">Manual measuring is free, forever. You aim at the jack, then at each boule, anywhere the app detects the ground. If you forget one, add it to the result.</p>
+        <p class="accroche">Auto mode is made for daylight, on gravel, sand or dirt. Film standing over the boules, phone in portrait, and play with a brightly coloured jack. If Mène doesn’t see it, tap it on the screen. If it can’t keep up, switch to manual.</p>
       </div>
       <img class="ecran" src="../assets/img/visee-en.webp" width="760" height="1648" loading="lazy" decoding="async" alt="Manual measuring screen: the reticle aims at a second boule, the button offers “Mark boule 2”.">
     </div>
@@ -153,7 +153,7 @@
   <section class="enveloppe bloc offre">
     <div class="offre__texte">
       <h2>Measuring stays free, forever</h2>
-      <p class="accroche">The rest is a one-time purchase, with no subscription. There are no ads and no account to create.</p>
+      <p class="accroche">The rest is a one-time purchase, with no subscription. There are no ads and no account to create. When automatic detection gives a result too close to call, that try doesn’t count.</p>
       <p class="accroche">During the test, you can unlock everything for free in the app.</p>
     </div>
     <table>
@@ -165,7 +165,7 @@
           <tr><th scope="row">Automatic detection</th><td>3 tries</td><td>Unlimited</td></tr>
           <tr><th scope="row">Teams recognised, points for the end counted</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
           <tr><th scope="row">Games, scores and history</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
-          <tr><th scope="row">Verdict photo to share</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
+          <tr><th scope="row">Score to share, with or without a photo</th><td class="non">No</td><td><svg class="coche" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M20 6 9 17l-5-5"/></svg></td></tr>
       </tbody>
     </table>
   </section>

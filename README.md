@@ -25,13 +25,13 @@ caractère. Elle ne se change pas sans changer les deux autres endroits — et
 toujours dans cet ordre : publier ici d'abord, modifier l'application ensuite.
 
 **Le contenu de la politique doit rester aligné** sur ce qui est déclaré dans le
-formulaire « Sécurité des données » de la Console. Un point est explicitement non
-tranché : la télémétrie de Google Play Services for AR. Cette page la décrit
-(voie prudente) ; si la Console déclare finalement « Aucune donnée collectée »,
-c'est le paragraphe ARCore **de cette page** qu'il faudra retoucher, pas
-l'inverse.
+formulaire « Sécurité des données » de la Console. Depuis la 0.23.0,
+il déclare les statistiques d'utilisation (« Interactions avec l'appli »,
+facultatives, à des fins d'analyse). Une différence est assumée : la politique
+décrit aussi la télémétrie de Google Play Services for AR, que le formulaire ne
+déclare pas.
 
-**La vitrine suit l'app, version par version.** Elle décrit la 0.20.3. Elle
+**La vitrine suit l'app, version par version.** Elle décrit la 0.23.0. Elle
 tutoie, comme l'app ; la politique, elle, vouvoie. À relire à chaque version :
 ce qui est gratuit et ce qui s'achète, les langues, le statut sur Google Play.
 Ne pas annoncer de chiffre de précision ni de prix qui ne soit pas vérifié.
@@ -41,7 +41,8 @@ modification se reporte dans l'autre langue. La démonstration du haut de page
 rejoue le mode auto sans JavaScript : quatre boutons radio par boule (équipe
 devinée, équipe 1, équipe 2, sans équipe), et le CSS qui en déduit couleurs et
 score. Elle suit l'app : le cycle d'un toucher est celui d'`Attribution.kt`, le
-comptage celui de `Score.kt`. Les coordonnées viennent de `tools/visuels/`.
+comptage celui de `Score.kt`, la question « Boule N : à quelle équipe ? » celle
+d'`AttributionGuidee.kt`. Les coordonnées viennent de `tools/visuels/`.
 
 **Aucune sous-ressource externe.** Pas de CDN, pas de Google Fonts, pas de
 mesure d'audience, pas de JavaScript. Un site qui affirme « aucun tiers » ne peut
