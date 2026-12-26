@@ -23,7 +23,7 @@
 
   <p><a class="wordmark wordmark--lien" href="../">mène.</a></p>
   <h1>Politique de confidentialité</h1>
-  <p class="discret">Dernière mise à jour : 22 décembre 2026</p>
+  <p class="discret">Dernière mise à jour&nbsp;: 26 décembre 2026</p>
 
   <!-- Repère structurel pour /tmp/texte_identique.py : ce conteneur délimite
        le corps légal (introduction à Contact incluse) comparé à l'original.
@@ -37,11 +37,12 @@
   vos données.</p>
 
   <div class="resume">
-    <p><strong>En résumé : Mène ne collecte aucune donnée personnelle et
-    n'envoie rien à son éditeur.</strong> Vos parties et vos réglages restent
-    sur votre appareil. Deux services de Google, extérieurs à l'application,
-    peuvent transmettre des données : la sauvegarde d'Android et la réalité
-    augmentée, décrites plus bas.</p>
+    <p><strong>En résumé&nbsp;: vos images, vos parties et vos réglages restent sur
+    votre appareil.</strong> Mène envoie à son éditeur des statistiques
+    d'utilisation, sans nom ni identifiant durable, que vous pouvez couper dans
+    «&nbsp;À propos&nbsp;». Deux services de Google, extérieurs à l'application, peuvent
+    transmettre des données&nbsp;: la sauvegarde d'Android et la réalité augmentée,
+    décrites plus bas.</p>
   </div>
 
   <h2>Caméra</h2>
@@ -62,8 +63,9 @@
   <h2>Ce que l'application conserve sur votre appareil</h2>
   <ul>
     <li>vos parties et leurs scores ;</li>
-    <li>vos réglages (mode de pointage) ;</li>
-    <li>l'état de vos droits (fonctionnalités débloquées, essais restants).</li>
+    <li>vos réglages (mode de pointage, choix sur les statistiques)&nbsp;;</li>
+    <li>l'état de vos droits (fonctionnalités débloquées, essais restants)&nbsp;;</li>
+    <li>les statistiques d'utilisation en attente d'envoi, sept jours au plus.</li>
   </ul>
   <p>Ces informations sont stockées dans l'espace privé de l'application sur
   votre appareil et disparaissent lorsque vous désinstallez l'application.</p>
@@ -74,18 +76,54 @@
   confidentialité de Google ; l'éditeur de Mène n'y a pas accès. Elle se
   désactive dans les réglages de votre téléphone.</p>
 
+  <h2>Statistiques d'utilisation</h2>
+  <p>Depuis la version 0.23.0, Mène envoie à son éditeur quelques statistiques,
+  dans un seul but&nbsp;: savoir ce qui marche dans l'application et ce qu'il faut
+  améliorer. Elles contiennent&nbsp;:</p>
+  <ul>
+    <li>les écrans ouverts&nbsp;;</li>
+    <li>le déroulement des mesures et de «&nbsp;Montrer les boules&nbsp;»&nbsp;: mode utilisé,
+    étape atteinte, nombre de boules, durée approximative, corrections faites à
+    la main&nbsp;;</li>
+    <li>le déroulement des parties&nbsp;: début, fin, format, nombre approximatif de
+    mènes&nbsp;;</li>
+    <li>l'ouverture de l'écran d'achat et son issue&nbsp;;</li>
+    <li>l'heure de chacune de ces actions, la version de l'application, celle
+    d'Android et la langue.</li>
+  </ul>
+  <p>Elles ne contiennent <strong>jamais</strong> d'image, de nom d'équipe, de
+  score, de distance mesurée, de position, d'adresse e-mail ni d'identifiant
+  publicitaire. Un numéro tiré au hasard relie entre elles les actions d'une
+  même utilisation&nbsp;; il change à chaque démarrage de l'application et après
+  trente minutes d'absence, et n'est lié ni à vous, ni à votre téléphone. Il ne
+  permet pas de vous reconnaître d'un jour à l'autre.</p>
+  <p>Ces statistiques sont enregistrées sur un serveur tenu par l'éditeur, avec
+  le logiciel libre Umami. Elles y parviennent chiffrées, par le réseau de
+  Cloudflare, prestataire technique. Comme pour toute connexion à Internet,
+  votre adresse IP est visible pendant l'envoi&nbsp;; elle n'est pas enregistrée avec
+  les statistiques, et aucun pays ni aucune ville n'en est déduit. Les
+  statistiques sont conservées 25 mois au plus. Elles ne sont ni vendues, ni
+  partagées, ni croisées avec d'autres données.</p>
+  <p><strong>Pour les refuser</strong>, ouvrez «&nbsp;À propos&nbsp;» dans l'application
+  et coupez «&nbsp;Statistiques d'utilisation&nbsp;»&nbsp;: plus rien n'est envoyé, et ce qui
+  attendait de l'être est effacé. L'application fonctionne de la même façon.</p>
+  <p>Base légale&nbsp;: l'intérêt légitime de l'éditeur à améliorer son application
+  (article 6.1.f du RGPD).</p>
+
   <h2>Accès à Internet et achats</h2>
   <p>L'application déclare l'accès à Internet, la lecture de l'état du réseau
-  et la facturation Google Play. Ces permissions viennent du composant d'achat
-  de Google Play. Mène elle-même n'envoie aucune requête sur le réseau. Quand
+  et la facturation Google Play. Mène ne se sert d'Internet que pour les
+  statistiques décrites ci-dessus et, par le composant d'achat de Google Play,
+  pour les achats. Quand
   les achats sont ouverts, ce composant échange avec Google, selon la politique
   de confidentialité de Google. L'application apprend seulement si l'achat
   existe : elle ne voit ni votre identité ni votre moyen de paiement.</p>
 
-  <h2>Aucun tiers</h2>
+  <h2>Services tiers</h2>
   <p>Mène n'intègre aucune régie publicitaire, aucun outil de mesure
-  d'audience, aucun outil de rapport de plantage. Aucun prestataire ne reçoit
-  de données de l'application.</p>
+  d'audience d'une autre société, aucun outil de rapport de plantage. Hormis
+  Cloudflare, par où passent les statistiques, aucun prestataire ne reçoit de
+  données de l'application.</p>
   <p>La réalité augmentée repose sur des composants du système d'exploitation
   de votre téléphone — ARCore de Google sur Android, ARKit d'Apple sur iOS.
   Ces composants appartiennent au système et relèvent des politiques de
@@ -106,21 +144,25 @@
   confidentialité de Google.</p>
 
   <h2>Enfants</h2>
-  <p>Mène n'est pas destinée aux enfants et ne collecte aucune donnée les
-  concernant.</p>
+  <p>Mène n'est pas destinée aux enfants et ne demande aucune information sur
+  l'âge ou l'identité de ses utilisateurs.</p>
 
   <h2>Vos droits</h2>
-  <p>Aucune donnée n'étant collectée, l'éditeur ne détient rien qui vous
-  concerne : il n'y a rien à consulter, corriger, exporter ou supprimer chez
-  lui. Les données locales s'effacent en désinstallant l'application, ou depuis
+  <p>Vous pouvez vous opposer aux statistiques à tout moment, avec
+  l'interrupteur décrit plus haut. Celles déjà reçues ne portent ni nom, ni
+  identifiant durable&nbsp;: l'éditeur ne peut pas retrouver lesquelles viennent de
+  vous, ni donc les consulter, les corriger ou les supprimer à votre demande.
+  Pour toute question, écrivez à l'adresse ci-dessous&nbsp;; vous pouvez aussi
+  saisir la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+  <p>Les données locales s'effacent en désinstallant l'application, ou depuis
   les réglages de votre téléphone (Android : Paramètres → Applications → Mène →
   Stockage → Effacer les données).</p>
 
   <h2>Modifications</h2>
   <p>Toute évolution de cette politique est publiée sur cette page, avec sa
   date de mise à jour. Si l'application se met un jour à collecter ou à
-  transmettre des données — par exemple un achat intégré, qui passerait par la
-  facturation Google Play —, cette page sera modifiée avant.</p>
+  transmettre d'autres données, cette page sera modifiée avant.</p>
+  <p>26 décembre 2026&nbsp;: ajout des statistiques d'utilisation.</p>
 
   <h2>Contact</h2>
   <p><a href="mailto:nans.marchismouren@gmail.com">nans.marchismouren@gmail.com</a></p>
