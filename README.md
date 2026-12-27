@@ -31,7 +31,7 @@ facultatives, à des fins d'analyse). Une différence est assumée : la politiqu
 décrit aussi la télémétrie de Google Play Services for AR, que le formulaire ne
 déclare pas.
 
-**La vitrine suit l'app, version par version.** Elle décrit la 0.23.0. Elle
+**La vitrine suit l'app, version par version.** Elle décrit la 0.24.0. Elle
 tutoie, comme l'app ; la politique, elle, vouvoie. À relire à chaque version :
 ce qui est gratuit et ce qui s'achète, les langues, le statut sur Google Play.
 Ne pas annoncer de chiffre de précision ni de prix qui ne soit pas vérifié.
