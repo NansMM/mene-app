@@ -109,8 +109,8 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 .camera__texte p{max-width:27rem;margin-top:1.25rem;font-size:1.125rem;line-height:1.45}
 .camera__texte .bouton{margin-top:1.5rem}
 
-.mesure{position:relative;align-self:end;min-width:0;margin:0;padding:66vw 0 0;
-  --l:210vw;--cy:33vw;--gauche:calc(50% - var(--l)*.67);--haut:calc(var(--cy) - var(--l)*.705);
+.mesure{position:relative;align-self:end;min-width:0;margin:0;padding:70vw 0 0;
+  --l:182vw;--cy:30vw;--gauche:calc(50% - var(--l)*.618);--haut:calc(var(--cy) - var(--l)*.72);
   --trait-ar:6.4;--e:1.36}
 .scene{position:absolute;width:var(--l);aspect-ratio:2/3;left:var(--gauche);top:var(--haut)}
 /* Texte long ou agrandi : l'image peut finir sous le haut de l'écran, son bord se fond. */
@@ -123,7 +123,7 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 
 /* Chaque boule porte quatre boutons radio empilés, un par état : équipe devinée,
    équipe 1, équipe 2, sans équipe. */
-.boule{position:absolute;z-index:1;width:calc(var(--l)*.082);aspect-ratio:1;margin:0;
+.boule{position:absolute;z-index:1;width:calc(var(--l)*.122);aspect-ratio:1;margin:0;
   left:calc(var(--gauche) + var(--l)*var(--x));top:calc(var(--haut) + var(--l)*1.5*var(--y));
   translate:-50% -50%;border-radius:50%;-webkit-appearance:none;appearance:none;cursor:pointer;
   transition:background-color .15s}
@@ -144,7 +144,7 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 .filet{stroke-linecap:round;stroke-dasharray:1}
 .point{transform:translate(var(--x),var(--y))}
 .point>g{transform:scale(var(--e))}
-.point>.devinee{transform:translate(63px,-63px) scale(var(--e))}
+.point>.devinee{transform:translate(calc(var(--r,90px)*.707),calc(var(--r,90px)*-.707)) scale(var(--e))}
 .devinee circle{fill:var(--equipe)}
 .point .devinee text{font-size:34px;fill:var(--olive-nuit)}
 .numero circle{fill:rgb(var(--scrim)/.86)}
@@ -236,7 +236,7 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
   .camera__texte{padding-top:clamp(.5rem,3svh,2.5rem)}
   .camera__texte p{max-width:var(--colonne)}
   .mesure{position:static;width:var(--colonne);margin:2rem 0 0 var(--marge);padding:0;
-    --l:max(106vw,152svh);--cy:min(50%,var(--l)*.325);--gauche:calc(100% + 5vw - var(--l));--trait-ar:4.2;--e:1}
+    --l:max(106vw,152svh);--cy:min(50%,var(--l)*.325);--gauche:calc(100% + 5vw - var(--l));--haut:calc(var(--cy) - var(--l)*.685);--trait-ar:4.2;--e:1}
   .scene--sol img{top:25%;left:0;width:100%;height:50%}
   .voile{inset:0;background:linear-gradient(180deg,rgb(var(--scrim)/.72) 0,rgb(var(--scrim)/.5) 4.5rem,rgb(var(--scrim)/0) 9rem),linear-gradient(90deg,rgb(var(--scrim)/.84) 0,rgb(var(--scrim)/.62) 30%,rgb(var(--scrim)/0) 56%)}
   .volet{border-radius:1.5rem}
