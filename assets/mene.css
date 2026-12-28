@@ -89,15 +89,19 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 /* --- 1. La caméra : l'app, en vrai et jouable ----------------------------
    Une seule scène 2:3 (2560 × 3840) sert à toutes les largeurs. --l est sa
    largeur, --gauche et --haut son coin, communs à l'image, aux tracés et aux
-   boutons des boules ; --cy est la
-   hauteur à laquelle tombe le centre du jeu (66,75 % ; 47 % de la scène).
-   Les images n'en couvrent que la partie utile (voir tools/visuels/). */
+   boutons des boules. Les images n'en couvrent que la partie utile (voir
+   tools/visuels/). Sur téléphone, l'image commence à 34 % de la scène, calée
+   sur le bord gauche, et le bas des boules (.908 × --l) tombe 3vw au-dessus du
+   volet : la boule 3 reste ainsi sous le texte, en pleine lumière. */
 
 .camera{position:relative;isolation:isolate;overflow:hidden;
   display:grid;grid-template-rows:auto auto 1fr;
   min-height:100svh;background:#3A322B;color:#FFF}
 .camera a{color:#FFF}
-.camera :focus-visible{outline-color:var(--chartreuse)}
+/* Deux tons : sur le gravier clair, la chartreuse seule ne se voit pas assez, et
+   elle dit déjà « sans équipe » autour d'une boule. */
+.camera :focus-visible{outline-color:#FFF}
+.camera :is(.boule,.bouton):focus-visible{box-shadow:0 0 0 9px var(--olive-nuit)}
 
 .barre{display:flex;align-items:center;gap:1.5rem;width:100%;padding-block:1.25rem}
 .barre .wordmark{margin-right:auto;font-size:1.5rem;text-decoration:none}
@@ -109,15 +113,15 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 .camera__texte p{max-width:27rem;margin-top:1.25rem;font-size:1.125rem;line-height:1.45}
 .camera__texte .bouton{margin-top:1.5rem}
 
-.mesure{position:relative;align-self:end;min-width:0;margin:0;padding:70vw 0 0;
-  --l:182vw;--cy:30vw;--gauche:calc(50% - var(--l)*.618);--haut:calc(var(--cy) - var(--l)*.72);
+.mesure{position:relative;align-self:end;min-width:0;margin:0;padding:72vw 0 0;
+  --l:165vw;--gauche:calc(var(--l)*-.34);--haut:calc(69vw - var(--l)*.908);
   --trait-ar:6.4;--e:1.36}
 .scene{position:absolute;width:var(--l);aspect-ratio:2/3;left:var(--gauche);top:var(--haut)}
 /* Texte long ou agrandi : l'image peut finir sous le haut de l'écran, son bord se fond. */
 .scene--sol{z-index:-2;-webkit-mask-image:linear-gradient(transparent,#000 8rem);mask-image:linear-gradient(transparent,#000 8rem)}
 .scene--sol img{position:absolute;top:0;left:34%;width:66%;max-width:none;height:100%}
 .voile{position:absolute;z-index:-1;inset:-100vh 0 0;pointer-events:none;
-  background:linear-gradient(180deg,rgb(var(--scrim)/.86) 0,rgb(var(--scrim)/.72) calc(100vh - 3rem),rgb(var(--scrim)/0) calc(100vh + 16vw))}
+  background:linear-gradient(180deg,rgb(var(--scrim)/.86) 0,rgb(var(--scrim)/.72) calc(100vh - 4.75rem),rgb(var(--scrim)/0) calc(100vh + 2vw))}
 .scene--ar{pointer-events:none;max-width:none;overflow:visible;
   filter:drop-shadow(0 0 .2rem rgb(var(--scrim)/.55))}
 
@@ -128,7 +132,7 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
   translate:-50% -50%;border-radius:50%;-webkit-appearance:none;appearance:none;cursor:pointer;
   transition:background-color .15s}
 @media (hover:hover){.boule:hover{background:rgb(205 245 100/.18)}}
-.boule:focus-visible{border-radius:50%;outline-offset:0}
+.boule:focus-visible{border-radius:50%}
 
 /* Un toucher passe à l'état suivant, dans le cycle de l'app : devinée → l'autre
    équipe, puis 1 → 2 → sans équipe → 1. Le suivant est donc celui du dessus. */
@@ -232,11 +236,21 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
    fenêtre haute garde la disposition du téléphone, sinon la boule 1 finit
    sous le volet. Même condition dans les <source> du HTML. */
 @media (min-width:56rem) and (min-aspect-ratio:6/5){
-  .camera{--colonne:clamp(21rem,28vw,25.5rem);min-height:min(100svh,68rem);padding-bottom:clamp(1.5rem,4svh,3rem);--marge:max(3rem,(100vw - 78rem)/2 + 3rem)}
+  .camera{--colonne:clamp(21rem,28vw,25.5rem);background:#4C4130;min-height:min(100svh,68rem);padding-bottom:clamp(1.5rem,4svh,3rem);--marge:max(3rem,(100vw - 78rem)/2 + 3rem)}
   .camera__texte{padding-top:clamp(.5rem,3svh,2.5rem)}
   .camera__texte p{max-width:var(--colonne)}
+  /* Le groupe des boules, anneaux compris, tient dans un cadre de .467 × .461
+     fois --l, centré en (.615 ; .677). --l est bornée par la hauteur, puis par
+     la place à droite du volet, sans descendre sous ce qu'il faut pour couvrir
+     la hauteur. Le groupe est centré entre le volet et le bord droit, tant que
+     l'image atteint ce bord. À gauche, elle peut s'arrêter avant : elle se fond. */
   .mesure{position:static;width:var(--colonne);margin:2rem 0 0 var(--marge);padding:0;
-    --l:max(106vw,152svh);--cy:min(50%,var(--l)*.325);--gauche:calc(100% + 5vw - var(--l));--haut:calc(var(--cy) - var(--l)*.685);--trait-ar:4.2;--e:1}
+    --h:min(100svh,68rem);
+    --l:max(68rem,var(--h)*1.34,min(106vw,(var(--h) - 10rem)*2.17,(100vw - var(--marge) - var(--colonne) - 5rem)*2.14));
+    --cy:min(50%,var(--l)*.302);
+    --gauche:max(100% - var(--l),(100% + var(--marge) + var(--colonne))/2 - var(--l)*.615);
+    --haut:calc(var(--cy) - var(--l)*.677);--trait-ar:4.2;--e:1}
+  .scene--sol{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24%);mask-image:linear-gradient(90deg,transparent,#000 24%)}
   .scene--sol img{top:25%;left:0;width:100%;height:50%}
   .voile{inset:0;background:linear-gradient(180deg,rgb(var(--scrim)/.72) 0,rgb(var(--scrim)/.5) 4.5rem,rgb(var(--scrim)/0) 9rem),linear-gradient(90deg,rgb(var(--scrim)/.84) 0,rgb(var(--scrim)/.62) 30%,rgb(var(--scrim)/0) 56%)}
   .volet{border-radius:1.5rem}
@@ -315,6 +329,8 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 .test h2{font-size:clamp(2.25rem,5.4vw,4.25rem)}
 .test p{max-width:36rem;font-size:1.125rem}
 .test a:not(.bouton){color:inherit}
+.test .test__adresse{font-size:1rem}
+.test__adresse a{display:inline-block;padding-block:.5rem}
 .test :focus-visible{outline-color:var(--chartreuse)}
 @media (min-width:56rem){.test__corps{padding-block:7rem}}
 
