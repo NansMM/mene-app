@@ -259,8 +259,11 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 /* --- 2 et 5. Une capture de la caméra et son texte : équipes, mesure manuelle */
 
 .sombre{background:var(--fond-sombre);color:var(--calcaire);--encre-2:#B2AFA3}
+/* En thème sombre, la page a déjà ce fond : un ton au-dessus garde l'alternance. */
+@media (prefers-color-scheme:dark){.sombre{background:var(--olive-nuit)}}
 .capture{display:grid;gap:2.5rem;padding-block:5rem}
 .capture__texte{display:grid;gap:1.25rem;align-content:center}
+.conseil{display:grid;gap:.5rem;margin-top:.75rem}
 .ecran{width:100%;border-radius:1.75rem;aspect-ratio:760/1648}
 .capture .ecran{max-width:20rem;box-shadow:0 0 0 1px rgb(244 239 227/.14)}
 .capture--gauche .ecran{order:1}
@@ -280,11 +283,18 @@ a{color:var(--lien);text-decoration-thickness:1px;text-underline-offset:.2em}
 .partie p{color:var(--encre)}
 .partie__tete{display:grid;gap:1.25rem;padding-block:5rem 0}
 .partie__ecrans{list-style:none;margin:0;padding:0}
-.partie__ecrans li{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,8fr);align-items:center;gap:1.25rem;padding:2.5rem 1.5rem 3.5rem}
-.partie__ecrans li:last-child{padding-top:3.5rem;background:var(--ocre)}
-.partie__ecrans .ecran{border-radius:clamp(1rem,3vw,1.75rem)}
+/* Sur téléphone, l'écran passe sous son texte, à une taille lisible, et s'arrête
+   juste sous la dernière mène : --coupe est la hauteur gardée, sur 1648. */
+.partie__ecrans li{--coupe:800;display:grid;gap:1.75rem;padding:2.5rem 1.5rem 3.5rem}
+.partie__ecrans li:last-child{--coupe:1100;padding-top:3.5rem;background:var(--ocre)}
+.partie__ecrans picture{order:1}
+.partie__ecrans .ecran{max-width:20rem;aspect-ratio:760/var(--coupe);object-fit:cover;object-position:top}
 .partie__ecrans div{display:grid;gap:.5rem}
-@media (min-width:44rem){.partie__ecrans li{grid-template-columns:17rem minmax(0,18rem);gap:2.25rem}}
+@media (min-width:44rem){
+  .partie__ecrans li{--coupe:1648;grid-template-columns:17rem minmax(0,18rem);align-items:center;gap:2.25rem}
+  .partie__ecrans li:last-child{--coupe:1648}
+  .partie__ecrans picture{order:0}
+}
 @media (min-width:56rem){
   .partie{background:linear-gradient(90deg,var(--azur) 50%,var(--ocre) 50%)}
   .partie__tete{grid-template-columns:1fr 1fr;gap:0;padding-block:7rem 0}
