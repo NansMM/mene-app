@@ -39,7 +39,7 @@ Changer la scène oblige à reporter ces coordonnées.
 
 ## Les écrans : de vraies captures
 
-Ce sont les composables de l'app 0.23.0, rendus par Roborazzi dans le dépôt
+Ce sont les composables de l'app (0.25.2 pour les écrans de partie), rendus par Roborazzi dans le dépôt
 applicatif `mene`, en 1233 × 2673, français et anglais. Les écrans de
 visée et « Montrer les boules » et la photo du verdict sont posés sur les photos
 ci-dessus ; `montrer` et `visee`, en 9:16, sont recadrées au centre à ce
